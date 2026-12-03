@@ -1,0 +1,125 @@
+\section{Open Meanders Modulo 4: Minimal Octic and Cubic Support}\label{sec:open-algebra}
+
+We now assemble \cref{thm:open-mod4} and complete \cref{thm:algebra-kernels}.
+
+\begin{proof}[Proof of \cref{thm:open-mod4}]
+\proves{thm:open-mod4}
+Parts~(1)--(2) are \cref{prop:open-basics}(1) and \cref{prop:open-odd-half}.
+For~(3), substituting \cref{thm:exterior-weight} into
+\cref{prop:open-even-half-red} and canceling $2\,\Open(2h) \equiv 2\,\Open(h) \pmod 4$
+(\cref{prop:open-basics}(3)) gives
+\[
+  \Open(4h) \equiv \Closed(2h) + \frac{(h+1)\Closed(h)}{2}
+  + 2\,\one\bigl[\odd(h) = 2^r - 1,\; r \ge 2\bigr] \pmod 4.
+\]
+Put $t = \odd(h)$. The low bit is $\Open(4h) \bmod 2 = P(h) = \one[t = 1]$.
+Evaluating the three terms modulo~$4$ via \cref{prop:even-closed-mod4},
+\cref{thm:mod4-closed-forms}(1), and \cref{prop:unordered-closed-mod4} yields
+$h_0(h)$:
+(i)~for $t = 1$: $h = 1$ gives $2 + 1 = 3$ ($h_0 = 1$), $h = 2$ gives
+$2 + 3 \equiv 1$ ($h_0 = 0$), and $4 \mid h$ gives $2 + 1 = 3$ ($h_0 = 1$),
+matching $\one[t = 1, h \neq 2]$;
+(ii)~for odd $h = t \ge 3$: $\Closed(2h) \equiv 0$, so $t \equiv 1 \pmod 4$
+contributes $\Closed(t) \equiv 2 D(\lfloor t/4 \rfloor)$ while
+$t \equiv 3 \pmod 4$ has $4 \mid \frac{t+1}{2}\Closed(t)$ and retains only the
+Mersenne bit $2 P(t+1)$;
+(iii)~for even $h \ge 2$ with $t \ge 3$: $\Closed(2h) \equiv 0$, and
+\cref{prop:unordered-closed-mod4} gives $2 D(\lfloor t/4 \rfloor)$ when
+$t \equiv 1 \pmod 4$, whereas for $t \equiv 3 \pmod 4$ its $2 P(t+1)$ cancels
+the Mersenne bit. Every test uses $O(\log N)$ bit operations.
+\end{proof}
+
+Retaining $U, T, D, K \in \F_2\fps{x}$ from \cref{sec:closed-forms}, define
+\[
+  J(x) = \sum_{\substack{h \ge 1 \\ \odd(h) \equiv 1 \bmod 4}}
+         D\bigl(\lfloor \odd(h)/4 \rfloor\bigr) x^h \in \F_2\fps{x},
+\]
+which satisfies $J^2 + J = x D^4$ (removing even indices leaves $4j + 1$ with
+$D(j) = 1$). Let $L(x), H(x)$ be the low- and high-bit series of
+\cref{thm:algebra-kernels}(2), with parity sections
+$A(x) = \sum_{m\ge 0} H_{2m+1} x^m$ and
+$B_{\mathrm{op}}(x) = \sum_{m\ge 1} H_{2m} x^m$.
+
+\begin{proposition}[Interlacing equations and minimal octic for open meanders]\label{prop:open-octic}
+\lean{ModuloFourMeanders.jSeries,ModuloFourMeanders.jSeries_sq_add_self,ModuloFourMeanders.openLowSeries_eq_formula,ModuloFourMeanders.openLowSeries_sq_add_self,ModuloFourMeanders.openHighSeries_eq_interlace,ModuloFourMeanders.openOddHighFormulaSeries_eq,ModuloFourMeanders.openEvenHighFormulaSeries_eq,ModuloFourMeanders.openHighOcticPoly,ModuloFourMeanders.openHighOcticPoly_natDegree,ModuloFourMeanders.openHighOcticPoly_eval_openHighSeries,ModuloFourMeanders.openHighOcticPoly_irreducible,ModuloFourMeanders.openHighOcticPoly_irreducible_ratFunc,ModuloFourMeanders.openOddHighQuarticPoly,ModuloFourMeanders.openOddHighQuarticPoly_eval_openOddHighSeries,ModuloFourMeanders.openOddHighQuarticPoly_irreducible,ModuloFourMeanders.openOddHighQuarticPoly_irreducible_ratFunc,ModuloFourMeanders.openEvenHighOcticPoly,ModuloFourMeanders.openEvenHighOcticPoly_eval_openEvenHighSeries}\leanok
+\uses{thm:open-mod4,prop:quartic}
+Over $\F_2\fps{x}$, $L = U$ solves $L^2 + L = x$, and
+\[
+  A = K^2 + T, \qquad
+  B_0 = J + U + x^2 + x + T, \qquad
+  B_{\mathrm{op}} = B_0^2 + x (K + T)^2, \qquad
+  H = B_{\mathrm{op}}^2 + x A^2.
+\]
+Writing each of $A, B_{\mathrm{op}}, H$ as $a + b U + c D + e J$ over $\F_2(x)$
+gives:
+\begin{center}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Series & $a$ & $b$ & $c$ & $e$ \\
+\midrule
+$A$ & $x + x^2$ & $1 + x$ & $1 + x^2$ & $0$ \\
+$B_{\mathrm{op}}$ & $x^{-1} + 1 + x + x^3 + x^4$ & $x^{-2} + 1 + x + x^2$ & $x^3$ & $1$ \\
+$H$ & $x^{-3} + x^{-2} + x^4 + x^5 + x^8$ & $x^{-4} + x^{-1} + 1 + x + x^2 + x^3 + x^5$ & $x^5 + x^6$ & $1$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+With $t(u) = u/(1+u)$, $L_u = a + bu + e(1+u)$, $g_u = c + eu$, and
+$w = Z + L_u$, define
+\[
+  f_u(Z) =
+  \begin{cases}
+    w^2 + g_u w + g_u^2 t(u), & e = 0,\\
+    v^2 + (g_u^2 + g_u) v + (g_u^2 + g_u)^2 t(u), \quad v = w^2 + w + u + g_u^2 t(u), & e = 1.
+  \end{cases}
+\]
+Then $f_U(Z) f_{U+1}(Z) \in \F_2(x)[Z]$ annihilates each row. Clearing
+denominators gives the primitive irreducible quartic
+$x Z^4 + (x^5 + x^2 + x + 1) Z^2 + (x^4 + 1) Z + x^9 + x^6 + x^2 + x$ for $A$,
+a primitive degree-$8$ polynomial annihilating $B_{\mathrm{op}}$, and a
+primitive degree-$8$ polynomial annihilating $H$ that is irreducible over
+$\F_2[x]$ and $\F_2(x)$.
+\end{proposition}
+
+\begin{proof}
+Matching even and odd coefficients of \cref{thm:open-mod4} yields $L = U$ and
+the four interlacing equations (with $x$ correcting $h = 1$ in $T$ and $x^2$
+excluding $h = 2$ from $U$ in $B_0$). Setting $Y = J + 1 + U + U D$ and
+applying $U^2 + U = x$, $T = U/(1+U)$, $D^2 + D = T$, and $J^2 + J = x D^4$
+gives $Y^2 + Y = U$. Reducing $K = x + (1+x)D + xT$ expresses $A, B_{\mathrm{op}}, H$
+as tabulated, hence over $\F_2(U)$ as $L_U + g_U D + e Y$. Eliminating $Y$ (via
+$w^2 + w$) and then $D$ (via $D^2 + D = t(U)$) gives $f_U(Z) = 0$; multiplying
+by $f_{U+1}(Z)$ descends to $\F_2(x)[Z]$. Clearing powers of $x$ puts the
+octics in quadratic norm form and Lean~4 verifies irreducibility for $A$ and
+$H$ over $\F_2[x]$ and $\F_2(x)$ by finite-field specialization and Gauss's
+lemma.
+\end{proof}
+
+\begin{proposition}[Open-meander $2$-kernels and cubic support]\label{prop:open-kernels-density}
+\lean{ModuloFourMeanders.openMod4_twoKernel_card,ModuloFourMeanders.openHighBit_twoKernel_card,ModuloFourMeanders.openLowBit_twoKernel_card,ModuloFourMeanders.openOddHigh_twoKernel_card,ModuloFourMeanders.openEvenHigh_twoKernel_card,ModuloFourMeanders.openMod4_support_card_le,ModuloFourMeanders.openMod4_support_card_ge,ModuloFourMeanders.openMod4_density_zero}\leanok
+\uses{thm:open-mod4,prop:open-octic}
+Zero-padded at index~$0$, the exact $2$-kernel sizes of $\Open \bmod 4$, $H$,
+$L$, $A$, and $B_{\mathrm{op}}$ are $18, 15, 3, 7, 12$, and the support count
+satisfies the cubic upper and lower bounds and density-zero limit of
+\cref{thm:algebra-kernels}(3).
+\end{proposition}
+
+\begin{proof}
+\proves{thm:algebra-kernels}
+The explicit $2$-decimation automaton closes at $18, 15, 3, 7, 12$ pairwise
+separated states (verified in Lean~4). For the upper bound, \cref{thm:open-mod4}
+places every $N \in \{1, \dots, X\}$ with $4 \nmid \Open(N)$ either in a
+two-parameter family ($N \not\equiv 0 \pmod 4$, or $N = 4h$ with $t = 1$ or
+$h = t = 2^r - 1$) or in the three-parameter family
+$N = 4 \cdot 2^c(4 \cdot 2^a(2^b - 1) + 1)$, with
+$0 \le a, b, c \le \lfloor \log_2 X \rfloor + 1$; summing the finite cover
+gives at most $64(\lfloor \log_2 X \rfloor + 2)^3$ indices, so
+$64(\log_2 X + 2)^3/X \to 0$. For the lower bound, let
+$M = \max(0, \lfloor \lfloor \log_2 X \rfloor / 4 \rfloor - 2)$. For all
+independent $1 \le a, b, c \le M$, set $h = 2^c(4 \cdot 2^a(2^b - 1) + 1)$ and
+$N = 4h$: then $N < 2^{3M + 5} \le X$ ($M \ge 1$), $(a, b, c)$ are uniquely
+recovered from $N$, and \cref{thm:open-mod4}(3) evaluates to
+$h_0(h) = 1$, hence $\Open(N) \equiv 2 \pmod 4$ on all $M^3$ distinct orders.
+Together with \cref{prop:quartic,prop:kernels-density} and \cref{prop:open-octic},
+this completes \cref{thm:algebra-kernels}.
+\end{proof}

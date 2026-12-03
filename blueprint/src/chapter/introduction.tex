@@ -1,0 +1,150 @@
+\section*{Introduction}
+
+Meanders enumerate the isotopy classes of a simple curve crossing an oriented
+line transversely in a prescribed number of bridges
+\cite{LandoZvonkin1993,DiFrancescoGolinelliGuitter1997}. The three classical
+families are: \emph{closed meanders} of order $n \ge 1$, counted by $\Closed(n)$
+(OEIS~A005315 \cite{OEIS_A005315}: $1, 2, 8, 42, 262, \dots$), where a closed
+loop crosses a straight river $2n$ times; \emph{semi-meanders} of order
+$N \ge 1$, counted by $\Semi(N)$ (OEIS~A000682 \cite{OEIS_A000682}:
+$1, 1, 2, 4, 10, 24, \dots$), where a closed loop crosses a semi-infinite ray
+$N$ times; and \emph{open meanders} of order $N \ge 1$, counted by $\Open(N)$
+(OEIS~A005316 \cite{OEIS_A005316}: $1, 1, 2, 3, 8, 14, \dots$), where an open
+path with two exposed endpoints crosses a straight river $N$ times. Exact
+integer enumeration relies on exponential transfer matrices \cite{Jensen2000}
+and conformal-field-theory asymptotics \cite{DiFrancescoGolinelliGuitter2000},
+with no closed form or polynomial-time algorithm known.
+
+Modulo~$4$, however, all three families collapse to explicit $2$-automatic laws
+computable in $O(\log N)$ bit operations. Write
+$P(j) = \one[j = 2^a \text{ for some } a \ge 0]$ for the positive power-of-two
+indicator, $\odd(j)$ for the odd part of $j \ge 1$ ($\odd(0) = 0$), and
+$D(j) = \one[j > 0 \text{ and } \odd(j) + 1 \text{ is a power of } 2]$ ($D(0) = 0$).
+
+\begin{theorem}[Odd meander shift congruence]\label{thm:odd-shift}
+\lean{ModuloFourMeanders.odd_meander_shift_congruence}\leanok
+\uses{lem:tutte-deletion,thm:rainbow-fold,prop:odd-bridge}
+For every integer $m \ge 3$, $\Semi(2m+1) \equiv \Closed(2m-1) \pmod 4$.
+\end{theorem}
+
+\begin{theorem}[Closed and semi-meanders modulo 4]\label{thm:mod4-closed-forms}
+\lean{ModuloFourMeanders.closedMeanderCount_mod_four,ModuloFourMeanders.semiMeanderCount_mod_four}\leanok
+\uses{thm:odd-shift,prop:even-closed-mod4,prop:odd-bridge,prop:even-semi-rec}
+\begin{enumerate}[label=(\arabic*)]
+  \item We have $\Closed(1) = 1$, $\Closed(2m) \equiv 2 P(2m) \pmod 4$
+        ($m \ge 1$), and for $n = 2m + 1$ ($m = 4j + r \ge 1$, $0 \le r \le 3$),
+        \[
+          \Closed(2m+1) \equiv
+          \begin{cases}
+            2 D(j) \pmod 4 & r \in \{0, 1\},\\
+            2 P(j+1) \pmod 4 & r = 2,\\
+            0 \pmod 4 & r = 3.
+          \end{cases}
+        \]
+  \item The values $\Semi(1..6) \bmod 4$ are $1, 1, 2, 0, 2, 0$. For $N \ge 7$
+        with $j = \lfloor N/8 \rfloor$,
+        \[
+          \Semi(N) \equiv
+          \begin{cases}
+            2 P(N) \pmod 4 & N \equiv 0 \pmod 8,\\
+            0 \pmod 4 & N \equiv 1 \pmod 8,\\
+            2 P(N-2) \pmod 4 & N \equiv 2 \pmod 8,\\
+            2 D(j) \pmod 4 & N \equiv 3, 4, 5, 6 \pmod 8,\\
+            2 P(N+1) \pmod 4 & N \equiv 7 \pmod 8.
+          \end{cases}
+        \]
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Open meanders modulo 4]\label{thm:open-mod4}
+\lean{ModuloFourMeanders.openMeanderCount_odd,ModuloFourMeanders.openMeanderCount_two_mul_odd_mod_four,ModuloFourMeanders.openExteriorWeight_mod_four,ModuloFourMeanders.openMeanderCount_mod_four}\leanok
+\uses{thm:mod4-closed-forms,prop:unordered-closed-mod4,prop:open-odd-half,prop:open-even-half-red,thm:exterior-weight}
+For every $N \ge 1$, $\Open(N) \equiv P(N) \pmod 2$, and $\Open(N) \bmod 4$ is
+given across all four crossing classes by:
+\begin{enumerate}[label=(\arabic*)]
+  \item $\Open(2m-1) = \Closed(m)$ for all $m \ge 1$;
+  \item $\Open(2) = 1$, and $\Open(2m) \equiv \Closed(m) + 2 P(m+1) \pmod 4$
+        for every odd $m \ge 3$;
+  \item for every $h \ge 1$ with $t = \odd(h)$,
+        $\Open(4h) \bmod 4 = P(h) + 2 h_0(h)$, where $h_0(h) \in \{0, 1\}$ is
+        \[
+          h_0(h) \equiv \one[t = 1,\; h \neq 2]
+            + \one[t \equiv 1 \bmod 4]\, D\bigl(\lfloor t/4 \rfloor\bigr)
+            + \one[h = t \ge 3]\, P(h+1) \pmod 2.
+        \]
+\end{enumerate}
+In particular, $\Open(N) \bmod 4$ is computable in $O(\log N)$ bit operations.
+\end{theorem}
+
+\begin{theorem}[Algebraic equations, $2$-kernels, and logarithmic density]\label{thm:algebra-kernels}
+\lean{ModuloFourMeanders.semiOddSeries_quartic_eq_zero,ModuloFourMeanders.semiQuarticPoly_irreducible,ModuloFourMeanders.semiQuarticPoly_irreducible_ratFunc,ModuloFourMeanders.semiOddSeries_unique_root,ModuloFourMeanders.closedMod4_twoKernel_card,ModuloFourMeanders.semiMod4_twoKernel_card,ModuloFourMeanders.openHighOcticPoly_eval_openHighSeries,ModuloFourMeanders.openHighOcticPoly_irreducible,ModuloFourMeanders.openHighOcticPoly_irreducible_ratFunc,ModuloFourMeanders.openOddHighQuarticPoly_irreducible_ratFunc,ModuloFourMeanders.openMod4_twoKernel_card,ModuloFourMeanders.openHighBit_twoKernel_card,ModuloFourMeanders.openLowBit_twoKernel_card,ModuloFourMeanders.openOddHigh_twoKernel_card,ModuloFourMeanders.openEvenHigh_twoKernel_card,ModuloFourMeanders.closedMod4_support_card_le,ModuloFourMeanders.semiMod4_support_card_le,ModuloFourMeanders.closedMod4_density_zero,ModuloFourMeanders.semiMod4_density_zero,ModuloFourMeanders.openMod4_support_card_le,ModuloFourMeanders.openMod4_support_card_ge,ModuloFourMeanders.openMod4_density_zero}\leanok
+\uses{thm:mod4-closed-forms,thm:open-mod4,prop:quartic,prop:kernels-density,prop:open-octic,prop:open-kernels-density}
+Pad all three sequences with $0$ at index~$0$.
+\begin{enumerate}[label=(\arabic*)]
+  \item \textbf{Closed and semi-meanders (degree~$4$).} Over $\F_2\fps{z}$,
+        $B(z) = \sum_{m\ge 1} \bigl(\frac{1}{2}\Semi(2m+1)\bmod 2\bigr)z^m$ and
+        $K(z) = \sum_{m\ge 1} \bigl(\frac{1}{2}\Closed(2m+1)\bmod 2\bigr)z^m$
+        satisfy $B = z K + z + z^2$ and generate the same degree-$4$ tower of
+        two Artin--Schreier extensions of $\F_2(z)$; $B$ satisfies the
+        irreducible monic additive quartic
+        \[
+          B^4 + (z + z^2 + z^4) B^2 + (z^2 + z^3) B + z^5 + z^6 + z^8 = 0
+        \]
+        and is uniquely selected in $\F_2\fps{z}$ by $[z]B = 1$. The
+        $2$-kernels of $\Closed \bmod 4$ and $\Semi \bmod 4$ have exact sizes
+        $9$ and $14$.
+  \item \textbf{Open meanders (degree~$8$).} Writing
+        $\Open(N) \bmod 4 = L_N + 2 H_N$ ($L_N, H_N \in \{0,1\}$), the low-bit
+        series $L(x) = \sum_{N\ge 1} L_N x^N$ satisfies $L^2 + L = x$
+        ($2$-kernel size~$3$), while the full high-bit series
+        $H(x) = \sum_{N\ge 1} H_N x^N$ satisfies an explicit primitive
+        irreducible polynomial of degree~$8$ over $\F_2[x]$ and $\F_2(x)$, and
+        its odd section satisfies an irreducible quartic. Exact $2$-kernel
+        sizes are $18$ for $\Open \bmod 4$, $15$ for $H$, $7$ for its odd
+        section, and $12$ for its even section.
+  \item \textbf{Sharp zero-density bounds.} Every family has natural density
+        zero modulo~$4$, with a logarithmic phase transition for open meanders:
+        for all $X \in \N$,
+        \begin{align*}
+          \#\{1 \le n \le X : 4 \nmid \Closed(n)\},\;
+          \#\{1 \le N \le X : 4 \nmid \Semi(N)\}
+          &\le 16\,(\lfloor \log_2 X \rfloor + 2)^2, \\
+          \max\bigl(0,\, \lfloor \lfloor \log_2 X \rfloor / 4 \rfloor - 2\bigr)^3
+          \;\le\; \#\{1 \le N \le X : 4 \nmid \Open(N)\}
+          &\le 64\,(\lfloor \log_2 X \rfloor + 2)^3.
+        \end{align*}
+\end{enumerate}
+\end{theorem}
+
+\cref{tab:family-comparison} summarizes the algebraic, automaton, and density
+contrast across all three families.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Side-by-side comparison of the three classical meander families modulo~$4$
+(zero-padded at index~$0$).}
+\label{tab:family-comparison}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Meander family & $2$-kernel & Minimal $\deg_{\F_2(x)}$ & $\#\{N \le X : 4 \nmid a_N\}$ \\
+\midrule
+Closed $\Closed(n) \bmod 4$ & $9$ & $4$ (odd high bit) & $O\bigl((\log X)^2\bigr)$ \\
+Semi $\Semi(N) \bmod 4$ & $14$ & $4$ (odd high bit) & $O\bigl((\log X)^2\bigr)$ \\
+Open $\Open(N) \bmod 4$ & $18$ (high $15$, low $3$) & $8$ (full high bit) & $\Theta\bigl((\log X)^3\bigr)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Formalization and outline.}
+Every definition, lemma, proposition, and theorem in this paper is formalized
+unconditionally end-to-end in Lean~4 from the raw combinatorial definitions
+without additional axioms; higher $2$-adic moduli ($8$ and beyond) are deferred
+to a separate sequel. \cref{sec:preliminaries} sets up matchings, symmetries,
+faces, and cyclic lifts; \cref{sec:bridges} proves the closed and semi-meander
+symmetry bridges; \cref{sec:rainbow-fold} proves \cref{thm:odd-shift} via the
+Exterior-Arch Rainbow Fold; \cref{sec:closed-forms} deduces
+\cref{thm:mod4-closed-forms} and the closed/semi parts of
+\cref{thm:algebra-kernels}; \cref{sec:open-reduction} proves the unordered
+closed-meander lemma, open cut reductions, and all-$h$ exterior-weight theorem;
+and \cref{sec:open-algebra} completes \cref{thm:open-mod4,thm:algebra-kernels}.

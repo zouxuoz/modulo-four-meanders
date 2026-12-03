@@ -1,0 +1,128 @@
+\section{Symmetry Bridges Modulo 4}\label{sec:bridges}
+
+We now derive the three load-bearing modulo-$4$ symmetry bridges for closed and
+semi-meanders from \cref{def:dihedral,lem:face-calculus,prop:cyclic-lift}. For
+each $n \ge 1$, let $V_n = |\Fix_{\Closed(n)}(s_0\tau)|$ count matchings
+$P \in \mathrm{NC}(n)$ such that $P \cup s_0$ is a single spanning path from
+$0$ to $n$.
+
+\begin{proposition}[Even closed meanders modulo $4$]\label{prop:even-closed-mod4}
+\lean{ModuloFourMeanders.closedMeanderCount_mod_four_eq_vertexReflCount,ModuloFourMeanders.vertexReflCount_even,ModuloFourMeanders.vertexReflCount_two_mul_fixed_eq,ModuloFourMeanders.closedMeanderCount_even_mod_four}\leanok
+\uses{def:dihedral,prop:cyclic-lift}
+For every $n \ge 1$, $\Closed(n) \equiv V_n \pmod 4$, and for every $n \ge 2$,
+$2 \mid V_n$. For every $k \ge 1$,
+$|\Fix_{V_{2k}}(r^{2k})| = (k+1) V_k$ and $V_{2k} \equiv (k+1) V_k \pmod 4$.
+Consequently, $\Closed(2m) \equiv V_{2m} \equiv 2 P(2m) \pmod 4$ for every
+$m \ge 1$.
+\end{proposition}
+
+\begin{proof}
+On $\Closed(n)$ ($n \ge 2$), $\langle s_0, \tau \rangle$ acts with $s_0$ and
+$\tau$ free, giving $\Closed(n) \equiv V_n \pmod 4$ (and $\Closed(1) = V_1 = 1$).
+On $V_n$ ($n \ge 2$), $s_0$ acts freely (since $s_0 P s_0 = P$ forces
+$P(0) = n$, isolating $\{0, n\}$), so $2 \mid V_n$.
+
+At even order $2k$, $\langle s_0, r^{2k} \rangle$ acts on $V_{2k}$ with $s_0$
+and $s_{2k} = r^{2k} s_0$ both free (fixing $k$ and $3k$, which have the same
+parity), giving $V_{2k} \equiv |\Fix_{V_{2k}}(r^{2k})| \pmod 4$. By
+\cref{prop:cyclic-lift}(1), $r^{2k}$-invariant matchings $P \in \mathrm{NC}(2k)$
+biject with pairs $(Q, f)$ ($Q \in \mathrm{NC}(k)$, $f \in \mathrm{Face}(Q)$,
+$k+1$ choices each). Deleting the single $s_0$-edge $\{k, 3k\}$ turns the
+quotient projection into a $2$-to-$1$ graph cover onto $Q \cup \bar{s}_0$; any
+spanning path from $0$ to $k$ lifts to two paths from $\{0, 2k\}$ to
+$\{k, 3k\}$, which $\{k, 3k\}$ always joins into a single spanning path from
+$0$ to $2k$. Hence $|\Fix_{V_{2k}}(r^{2k})| = (k+1)V_k$. Writing $2m = 2^a t$
+($a \ge 1$, $t$ odd) gives $V_{2t} \equiv (t+1)V_t \equiv 0 \pmod 4$ for odd
+$t \ge 3$ and $V_{2^a} \equiv 2 \pmod 4$ by induction from $V_2 = 2$.
+\end{proof}
+
+\begin{definition}[Slit-disk diagrams]\label{def:slit-disk}
+\lean{ModuloFourMeanders.oddRainbow,ModuloFourMeanders.DiskDiagram,ModuloFourMeanders.NormDisk,ModuloFourMeanders.ExposedDisk,ModuloFourMeanders.NormExposed,ModuloFourMeanders.NormUnexposed}\leanok
+\uses{def:meanders}
+For $m \ge 1$, define the odd rainbow $\rho_m(i) = 2m - i$ on $\{0, \dots, 2m\}$
+(fixing $m$). A \emph{slit-disk diagram} of order $m$ is a single-defect
+matching $Q$ on $\{0, \dots, 2m\}$ with $Q \cup \rho_m$ overlay-connected (a
+spanning path from $m$ to $x = \mathrm{defect}(Q) \neq m$); write
+$\mathcal{D}_m$ for this set. Call $Q \in \mathcal{D}_m$ \emph{normalized}
+($Q \in \mathcal{D}_m^+$) if $x > m$ (negation $i \mapsto 2m - i$ acts freely,
+giving $|\mathcal{D}_m| = 2|\mathcal{D}_m^+|$), and \emph{exposed} if no chord
+$\{a, Q(a)\}$ satisfies $a < x < Q(a)$, with subsets
+$\mathcal{D}_m^{\mathrm{exp}}$, $\mathcal{D}_m^{+,\mathrm{exp}}$, and
+$\mathcal{D}_m^{+,\mathrm{unexp}}$.
+\end{definition}
+
+\begin{proposition}[Odd bridge and slit-disk representation]\label{prop:odd-bridge}
+\lean{ModuloFourMeanders.xSimCount_eq_diskDiagram_card,ModuloFourMeanders.exposedDisk_card_eq_vertexReflCount,ModuloFourMeanders.semiMeanderCount_odd_mod_four_eq_two_mul_normDisk,ModuloFourMeanders.closedMeanderCount_odd_bridge_mod_four,ModuloFourMeanders.closedMeanderCount_odd_mod_four_eq_two_mul_normUnexposed,ModuloFourMeanders.halfTurnSwapCount_odd_mod_four,ModuloFourMeanders.oddEdgeReflCount_odd_mod_four}\leanok
+\uses{def:dihedral,prop:even-closed-mod4,def:slit-disk}
+For every odd integer $t = 2m + 1 \ge 3$, let $H_t = |\Fix_{\Closed(t)}(r^t\tau)|$
+and $I_t = |\Fix_{\Closed(t)}(s_t)|$. Then:
+\begin{enumerate}[label=(\arabic*)]
+  \item $|\Fix_{\Semi(2m+1)}(r^{2m+1})| = |\mathcal{D}_m| = 2|\mathcal{D}_m^+|$,
+        and $\Semi(2m+1) \equiv 2|\mathcal{D}_m^+| \pmod 4$;
+  \item $|\mathcal{D}_m^{\mathrm{exp}}| = V_{m+1}$, so
+        $2|\mathcal{D}_m^{+,\mathrm{exp}}| = V_{m+1} \equiv \Closed(m+1) \pmod 4$;
+  \item $\Closed(2m+1) \equiv \Semi(2m+1) + \Closed(m+1) \equiv 2|\mathcal{D}_m^{+,\mathrm{unexp}}| \pmod 4$;
+  \item $H_{2m+1} \equiv I_{2m+1} \equiv \Closed(m+1) \pmod 4$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Act on $\Closed(t)$ by $G_{2,t} = \langle r^t, s_0, \tau \rangle \cong \Z_2^3$.
+Since $s_t = r^t s_0$ is conjugate by a rotation to $R_t$, we have
+$S_t := |\Fix(s_t\tau)| = \Semi(t)$. Because $\tau$ and $s_0$ act freely on
+$\Closed(t)$, the only nontrivial order-$4$ stabilizers are
+$\langle r^t, s_0\tau \rangle$ (fixed set $X_t^{\mathrm{sim}}$) and
+$\langle s_t, r^t\tau \rangle$ (fixed set $Y_t^{\mathrm{sim}}$). Applying
+\cref{def:dihedral} to each single-involution fixed set gives
+\[
+  \Semi(t) \equiv |X_t^{\mathrm{sim}}|,\quad
+  H_t \equiv |Y_t^{\mathrm{sim}}|,\quad
+  I_t \equiv |Y_t^{\mathrm{sim}}|,\quad
+  V_t \equiv |X_t^{\mathrm{sim}}| + |Y_t^{\mathrm{sim}}| \pmod 4.
+\]
+Here $X_t^{\mathrm{sim}} \simeq \Fix_{\Semi(t)}(r^t)$. Any $r^t$-invariant
+matching $P \in \mathrm{NC}(2m+1)$ has a unique diameter $\{x, x+t\}$ distinct
+from $\{0, t\}$; cutting along $\{0, t\}$ bijects $\Fix_{\Semi(t)}(r^t)$ onto
+$\mathcal{D}_m$, proving~(1). For~(2), adjoining site $2m+1$ and pairing it
+with an exposed defect $x$ bijects $\mathcal{D}_m^{\mathrm{exp}}$ onto
+$V_{m+1}$, and folding across $s_t$ identifies $Y_t^{\mathrm{sim}}$ with
+$\mathcal{D}_m^{\mathrm{exp}}$, giving
+$|Y_t^{\mathrm{sim}}| = V_{m+1} \equiv \Closed(m+1) \pmod 4$. Combining with
+$\Closed(t) \equiv V_t \pmod 4$ and
+$|\mathcal{D}_m^+| = |\mathcal{D}_m^{+,\mathrm{exp}}| + |\mathcal{D}_m^{+,\mathrm{unexp}}|$
+proves~(3) and~(4).
+\end{proof}
+
+\begin{proposition}[Even semi-meander recurrence modulo $4$]\label{prop:even-semi-rec}
+\lean{ModuloFourMeanders.semiMeander_halfTurn_fixed_card,ModuloFourMeanders.semiMeander_s_fixed_card,ModuloFourMeanders.semiMeanderCount_even_rec_mod_four}\leanok
+\uses{def:dihedral,lem:face-calculus,prop:cyclic-lift}
+We have $|\Fix_{\Semi(2m)}(r^{2m})| = (\lfloor m/2 \rfloor + 1)\Semi(m)$ for all
+$m \ge 1$ and $|\Fix_{\Semi(2m)}(R_{2m} r^{2m})| = \Semi(m+1)$ for all $m \ge 2$,
+giving
+\[
+  \Semi(2m) \equiv (\lfloor m/2 \rfloor + 1)\Semi(m) + \Semi(m+1) \pmod 4.
+\]
+\end{proposition}
+
+\begin{proof}
+The Klein four-group $\langle R_{2m}, r^{2m} \rangle$ acts on $\Semi(2m)$, with
+$s = R_{2m} r^{2m}$ exchanging $\{0, \dots, 2m-1\}$ and $\{2m, \dots, 4m-1\}$.
+For $m \ge 2$, $R_{2m}$ acts freely on $\Semi(2m)$: if $R_{2m} P R_{2m} = P$,
+then the two commuting involutions $P$ and $R_{2m}$ generate a Klein four-group
+whose orbits on $\{0, \dots, 4m-1\}$ have size at most~$4 < 4m$, contradicting
+overlay connectivity. Hence $\Semi(2m) \equiv |\Fix(r^{2m})| + |\Fix(s)| \pmod 4$.
+
+By \cref{prop:cyclic-lift}(1)--(3), $P = \mathrm{lift}_2(P_0, f_P)$ lies in
+$\Semi(2m)$ if and only if $P_0 \in \Semi(m)$ and
+$\mathrm{color}(f_P) \neq m \bmod 2$. By
+\cref{lem:face-calculus}(2)--(3), every $P_0 \in \Semi(m)$ has
+$w(P_0) = b(R_m) = \lfloor m/2 \rfloor + 1$ white faces for even~$m$ and
+$b(P_0) = w(R_m) = \lceil m/2 \rceil = \lfloor m/2 \rfloor + 1$ black faces for
+odd~$m$, yielding $|\Fix_{\Semi(2m)}(r^{2m})| = (\lfloor m/2 \rfloor + 1)\Semi(m)$.
+Finally, restricting an $s$-invariant $P \in \Semi(2m)$ to $\{0, \dots, 2m-1\}$
+yields a partial matching whose two exposed crossing sites $p < q$ are the
+endpoints of a spanning path with $R_m$; joining $p$ and $q$ marks an exterior
+arch of a semi-meander of order~$m$, and splitting that arch onto two new
+extreme sites $-1, 2m$ paired by an outer rainbow rung bijects
+$\Fix_{\Semi(2m)}(s)$ onto $\Semi(m+1)$.
+\end{proof}

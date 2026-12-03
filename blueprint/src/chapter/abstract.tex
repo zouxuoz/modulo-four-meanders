@@ -1,0 +1,22 @@
+\begin{abstract}
+We determine the exact residues modulo~$4$ of all three classical meander
+families---closed meanders $\Closed(n)$ (OEIS~A005315), semi-meanders
+$\Semi(N)$ (OEIS~A000682), and open meanders $\Open(N)$ (OEIS~A005316)---across
+every positive crossing order. For closed and semi-meanders, a fixed-point-free
+involution on marked slit-disk diagrams (the \emph{Exterior-Arch Rainbow Fold})
+proves $\Semi(2m+1) \equiv \Closed(2m-1) \pmod 4$ ($m \ge 3$), yielding
+$O(\log N)$-bit closed forms governed by an irreducible additive quartic over
+$\F_2(z)$, with $2$-kernel sizes $9$ and $14$ and $O((\log X)^2)$ nonzero
+residues up to~$X$. For open meanders, block-cut symmetries solve
+$\Open(4k+2) \bmod 4$ directly and reduce $\Open(4h) \bmod 4$ to a combined
+exterior-arch weight $W(h)$ and $\Closed(h)/2 \bmod 4$; a marked-gap
+decomposition via binary descent and river--road slitting evaluates
+$W(h) - \Open(2h) \bmod 4$ for all~$h$, completing $\Open(N) \bmod 4$ in
+$O(\log N)$ bit operations. Unlike closed and semi-meanders, the open high-bit
+series satisfies an irreducible degree-$8$ polynomial over $\F_2[x]$ and
+$\F_2(x)$, has an $18$-state $2$-kernel, and exhibits $\Theta((\log X)^3)$
+nonzero residues up to~$X$. Every result in the paper---from the raw
+combinatorial definitions through the closed forms, minimal polynomials,
+irreducibility proofs, $2$-kernel cardinalities, and density bounds---is
+formalized unconditionally end-to-end in Lean~4.
+\end{abstract}

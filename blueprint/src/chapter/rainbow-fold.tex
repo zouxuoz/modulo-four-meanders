@@ -1,0 +1,165 @@
+\section{Outermost-Rung Deletion and Rainbow Folding}\label{sec:rainbow-fold}
+
+We now prove \cref{thm:odd-shift} by expressing the discrepancy between
+$|\mathcal{D}_{m+1}^+|$ and $|\mathcal{D}_m^{+,\mathrm{unexp}}|$ as a marked
+class and pairing that marked class by an explicit involution.
+
+\begin{definition}[Marked exterior-arch diagrams]\label{def:marked-diagram}
+\lean{ModuloFourMeanders.MarkedDiagram,ModuloFourMeanders.RightMarkedDiagram}\leanok
+\uses{def:slit-disk}
+For a noncrossing single-defect matching $Q$ on $\{0, \dots, 2m\}$, a chord
+$\{p, q\}$ ($p < q$) is an \emph{exterior arch} if no chord $\{a, b\}$ of
+$Q$ satisfies $a < p < q < b$. Let $\mathcal{M}_m$ be the set of pairs
+$(Q, \{p, q\})$ where $Q \in \mathcal{D}_m^+$ is a normalized slit-disk diagram
+and $\{p, q\}$ ($p < q$) is an exterior arch of $Q$ that does \emph{not} cover
+the defect $x = \mathrm{defect}(Q)$ (i.e., $x < p$ or $q < x$).
+\end{definition}
+
+\begin{lemma}[Outermost-rung deletion identity]\label{lem:tutte-deletion}
+\lean{ModuloFourMeanders.normDiskSuccEquiv,ModuloFourMeanders.normDisk_succ_card_eq_two,ModuloFourMeanders.normDisk_succ_card_mod_two}\leanok
+\uses{def:marked-diagram}
+For every integer $m \ge 1$,
+\[
+  |\mathcal{D}_{m+1}^+|
+  = |\mathcal{M}_m| + |\mathcal{D}_m^{+,\mathrm{unexp}}| + 2|\mathcal{D}_m^{+,\mathrm{exp}}|.
+\]
+In particular,
+$|\mathcal{D}_{m+1}^+| \equiv |\mathcal{D}_m^{+,\mathrm{unexp}}| + |\mathcal{M}_m| \pmod 2$.
+\end{lemma}
+
+\begin{proof}
+Partition $Q' \in \mathcal{D}_{m+1}^+$ (on sites $\{0, \dots, 2m+2\}$ with
+center $m+1$ and defect $x' > m+1$) according to whether $x' = 2m+2$ or
+$m+1 < x' < 2m+2$:
+\begin{itemize}
+  \item \emph{Boundary case ($x' = 2m+2$).} Let $v = Q'(0)$. We have
+        $v \notin \{0, 2m+2\}$ and $v \neq m+1$ (otherwise $\{0, m+1, 2m+2\}$
+        forms a proper component of $Q' \cup \rho_{m+1}$ for $m \ge 1$).
+        Deleting sites $0$ and $2m+2$ (shifting $1, \dots, 2m+1$ to
+        $0, \dots, 2m$) leaves $v - 1$ as an exposed defect in a signed
+        diagram $Q \in \mathcal{D}_m^{\mathrm{exp}}$: any chord covering $v$
+        would cross $\{0, v\}$. Conversely, either sign of an exposed defect in
+        $\mathcal{D}_m^{\mathrm{exp}}$ attaches uniquely to $0$ while leaving
+        $2m+2$ as the normalized defect. This gives a bijection with
+        $\mathcal{D}_m^{\mathrm{exp}}$, of cardinality
+        $2|\mathcal{D}_m^{+,\mathrm{exp}}|$.
+  \item \emph{Ordinary case ($m+1 < x' < 2m+2$).} Both extreme sites $0$ and
+        $2m+2$ are matched in $Q'$. They cannot pair with each other, as that
+        would close a $2$-cycle with the outer rainbow rung $\{0, 2m+2\}$. Let
+        $p' = Q'(0)$ and $q' = Q'(2m+2)$; noncrossing forces $p' < q'$.
+        Deleting $0, 2m+2$ and splicing the three-edge path
+        $p' - 0 - (2m+2) - q'$ into a single upper chord $\{p', q'\}$ (shifted
+        down by~$1$ to $\{p, q\}$ on $\{0, \dots, 2m\}$) preserves noncrossing
+        and spanning-path connectivity, and $\{p, q\}$ is exterior because any
+        arch enclosing it would have crossed $\{0, p'\}$ or $\{q', 2m+2\}$.
+        Conversely, splitting any exterior arch $\{p, q\}$ of
+        $Q \in \mathcal{D}_m^+$ into $\{0, p+1\}$ and $\{q+1, 2m+2\}$ inverts
+        the operation. If $\{p, q\}$ covers $x = x' - 1$, it is the unique
+        outermost arch covering $x$ in an unexposed diagram
+        $Q \in \mathcal{D}_m^{+,\mathrm{unexp}}$; otherwise $(Q, \{p, q\}) \in \mathcal{M}_m$.
+\end{itemize}
+Summing the three disjoint pieces gives the exact integer identity.
+\end{proof}
+
+\inputprintfigure{fig-rainbow-fold}
+
+\begin{theorem}[Exterior-Arch Rainbow Fold involution]\label{thm:rainbow-fold}
+\lean{ModuloFourMeanders.markedDiagramEquivRight,ModuloFourMeanders.rainbowFoldInvolution,ModuloFourMeanders.rainbowFoldInvolution_involutive,ModuloFourMeanders.rainbowFoldInvolution_ne,ModuloFourMeanders.markedDiagram_card_one,ModuloFourMeanders.markedDiagram_card_even,ModuloFourMeanders.normDisk_succ_card_mod_two_eq_unexposed}\leanok
+\uses{def:marked-diagram}
+For every integer $m \ge 2$, the cardinality $|\mathcal{M}_m|$ is even. At
+$m = 1$, $|\mathcal{M}_1| = 1$.
+\end{theorem}
+
+\begin{proof}
+At $m = 1$, $\mathcal{D}_1^+$ consists of the single diagram with chord
+$\{0, 1\}$ and defect $x = 2$, whose unique arch $\{0, 1\}$ is exterior and
+avoids $2$, giving $|\mathcal{M}_1| = 1$.
+
+Now fix $m \ge 2$. Each normalized marked diagram $(Q, \{p, q\}) \in \mathcal{M}_m$
+represents a free orbit under simultaneous negation $i \mapsto 2m - i$ on
+$\mathcal{D}_m$, which sends $(\{p, q\}, x)$ to $(\{2m-q, 2m-p\}, 2m-x)$ and
+therefore swaps the two conditions $q < x$ and $x < p$. Hence $\mathcal{M}_m$
+bijects onto the set $\mathcal{M}_m^{\rightarrow}$ of signed marked pairs
+$(Q, \{p, q\})$ ($Q \in \mathcal{D}_m$, $\{p, q\}$ exterior in $Q$) satisfying
+$q < x$.
+
+For $(Q, \{p, q\}) \in \mathcal{M}_m^{\rightarrow}$, cut $\{0, \dots, 2m\}$
+immediately after $q$. No chord of $Q$ crosses this cut: any chord $\{a, b\}$
+with $a \le q < b$ would either cross $\{p, q\}$ (if $p < a$) or enclose
+$\{p, q\}$ (if $a < p$), contradicting noncrossing or exteriority. Thus the
+prefix $\{0, \dots, q\}$ has even length $k = q + 1 \in \{2, 4, \dots, 2m\}$
+and carries an arbitrary perfect matching $P_L \in \mathrm{NC}(k/2)$, while the
+suffix $\{k, \dots, 2m\}$ has odd length $s = 2m + 1 - k$ and carries an
+arbitrary single-defect matching $P_R$ with \emph{no} exposure restriction on
+its defect $x$. Conversely, for any such pair $(P_L, P_R)$ whose union with
+$\rho_m$ is a spanning path, the mate $p = P_L(k-1)$ recovers the exterior
+marked arch $\{p, k-1\}$ with $k-1 < x$. Thus $\mathcal{M}_m^{\rightarrow}$
+partitions disjointly into cut classes $\mathcal{M}_{m,k}^{\rightarrow}$ for
+even $k \in \{2, 4, \dots, 2m\}$.
+
+Fix an even cut $k$ and set $s = 2m + 1 - k$ (odd, so $k \neq s$),
+$t = \min(k, s)$, $L = \max(k, s)$, and $c = |k - s| = L - t$ (odd).
+\emph{Fold the shorter interval across the lower rainbow $\rho_m$:} the outer
+$t$ rainbow rungs map the shorter interval bijectively (in reverse order) onto
+a block $T$ of $t$ consecutive sites of the longer interval, leaving a central
+unused block $C$ of odd length $c$ containing the center site $m$ and carrying
+its internal fixed rainbow $\rho_C$ (with lower defect at $m$). Transporting
+the shorter interval's upper matching across those $t$ rainbow rungs replaces
+each $3$-edge path (lower--upper--lower) by a single lower chord inside $T$; if
+the shorter side is the suffix ($k > s$), the defect's rainbow rung is deleted
+and its mate in $T$ becomes a second lower terminal. This folding is a
+bijection from $\mathcal{M}_{m,k}^{\rightarrow}$ onto spanning overlays on the
+$L$-site circle $T \cup C$ whose lower page consists of an arbitrary
+noncrossing matching on $T$ (of the shorter side's parity type) together with
+the fixed rainbow $\rho_C$ on $C$, and whose upper page is an arbitrary
+noncrossing matching on $T \cup C$ (of the longer side's parity type).
+
+Index the $L$-site circle cyclically as $\Z/L\Z$ with $T = \{0, \dots, t-1\}$
+and $C = \{t, \dots, L-1\}$, and apply the cyclic reflection
+\[
+  \phi(i) = t - 1 - i \pmod L
+\]
+simultaneously to the transported lower block on $T$ and the entire upper
+matching on $\Z/L\Z$. Because $\phi$ reverses $T$ in place and reverses $C$ in
+place, it fixes the central rainbow $\rho_C$, preserves cyclic noncrossing on
+both pages, preserves overlay connectivity, and preserves the matching types on
+$T$ and $\Z/L\Z$. Unfolding back to the same cut $k$ yields an involution
+$\iota_k$ on $\mathcal{M}_{m,k}^{\rightarrow}$.
+
+We check that $\iota_k$ has no fixed points when $m \ge 2$:
+\begin{itemize}
+  \item \emph{Case $k < s$.} Here $t = k$ is even and $L = s \ge 3$ is odd.
+        The reflection $\phi$ on $\Z/L\Z$ has a unique fixed vertex, namely the
+        center $t + (c-1)/2$ of $C$, which is the lower defect $m$. In any
+        $\phi$-invariant folded diagram, the upper single-defect matching must
+        place its unique defect at this fixed vertex, making it an isolated
+        vertex in a graph on $L \ge 3$ vertices---impossible for a spanning
+        path.
+  \item \emph{Case $k > s$.} Here $t = s$ is odd and $L = k \ge 2$ is even.
+        The reflection $\phi$ on $\Z/L\Z$ has exactly two fixed vertices: the
+        center $(t-1)/2$ of $T$ and the center $t + (c-1)/2$ of $C$. In a
+        $\phi$-invariant folded diagram, these two fixed vertices are the two
+        lower terminals (the transported defect in $T$ and the central defect
+        $m$ in $C$). Since the upper matching is perfect and $\phi$-invariant,
+        it must pair the two fixed vertices to each other, isolating a
+        $2$-vertex path. Spanning connectivity then forces $L = k = 2$, hence
+        $s = 1$ and $m = 1$, contradicting $m \ge 2$.
+\end{itemize}
+Hence every cut class $\mathcal{M}_{m,k}^{\rightarrow}$ has even cardinality
+for $m \ge 2$, and therefore $2 \mid |\mathcal{M}_m|$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:odd-shift}]
+\proves{thm:odd-shift}
+Let $m \ge 3$ and put $r = m - 1 \ge 2$. By \cref{prop:odd-bridge}(1),
+\cref{lem:tutte-deletion}, \cref{thm:rainbow-fold}, and
+\cref{prop:odd-bridge}(3),
+\begin{align*}
+  \Semi(2m+1) = \Semi(2r+3)
+  &\equiv 2|\mathcal{D}_{r+1}^+|
+  \equiv 2\bigl(|\mathcal{D}_r^{+,\mathrm{unexp}}| + |\mathcal{M}_r|\bigr) \\
+  &\equiv 2|\mathcal{D}_r^{+,\mathrm{unexp}}|
+  \equiv \Closed(2r+1)
+  = \Closed(2m-1) \pmod 4.\qedhere
+\end{align*}
+\end{proof}

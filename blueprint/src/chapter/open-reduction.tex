@@ -1,0 +1,321 @@
+\section{Open Meanders: Cut Reductions and Exterior Weights}\label{sec:open-reduction}
+
+We now evaluate $\Open(N) \bmod 4$ across all four crossing classes, writing
+$E(m) = \Open(2m)$. We begin with the unordered closed-meander count
+$U_n = |\Closed(n)/\langle \tau \rangle| = \Closed(n)/2$ ($n \ge 2$), which is
+arithmetically equivalent to the third binary bit of even $\Closed(n)$ and is
+needed strictly modulo~$4$ for the rotational quotient in $\Open(4h)$.
+
+\begin{proposition}[Unordered closed meanders modulo $4$]\label{prop:unordered-closed-mod4}
+\lean{ModuloFourMeanders.UnorderedClosedMeander,ModuloFourMeanders.unorderedClosedMeanderCount,ModuloFourMeanders.closedMeanderCount_even,ModuloFourMeanders.unorderedClosedMeanderCount_pow_two_mul_mod_four,ModuloFourMeanders.half_succ_mul_closedMeanderCount_mod_four}\leanok
+\uses{def:dihedral,lem:face-calculus,prop:cyclic-lift,prop:even-closed-mod4,prop:odd-bridge,thm:mod4-closed-forms}
+For every $n \ge 2$, $\Closed(n) = 2 U_n$ is even. For every $a \ge 1$ and odd
+$t \ge 1$,
+\[
+  U_{2^a t} \equiv
+  \begin{cases}
+    1 \pmod 4 & t = 1,\\
+    \Closed(t) \equiv 2 D\bigl((t-1)/4\bigr) \pmod 4 & t \equiv 1 \pmod 4,\; t \ge 5,\\
+    2 P(t+1) \pmod 4 & t \equiv 3 \pmod 4.
+  \end{cases}
+\]
+Hence for every $h \ge 1$ with $t = \odd(h)$, the integer quotient
+$\frac{(h+1)\Closed(h)}{2} \bmod 4$ equals $1$ ($h=1$),
+$\frac{h+1}{2}\Closed(h)$ ($h \ge 3$ odd), $h+1$ ($h$ even, $t=1$),
+$2 D(\lfloor t/4 \rfloor)$ ($h$ even, $t \equiv 1 \bmod 4$, $t \ge 5$), or
+$2 P(t+1)$ ($h$ even, $t \equiv 3 \bmod 4$).
+\end{proposition}
+
+\begin{proof}
+Put $n = 2^a t$ ($a \ge 1$, $t$ odd). On $\mathcal{U}_n = \Closed(n)/\langle \tau \rangle$,
+$\theta = r^t$ satisfies $\theta^{2^{a+1}} = \mathrm{id}$, so
+\cref{def:dihedral} gives $U_n \equiv |\Fix_{\mathcal{U}_n}(\theta^2)| \pmod 4$.
+Since $2t$ is even, $r^{2t}$ preserves face colors, whereas $b(Q) = w(P)$ and
+$b(P) + w(P) = n + 1$ (odd) force $b(Q) \neq b(P)$; thus $r^{2t}$ never swaps
+$P$ and $Q$. Hence $\Fix_{\mathcal{U}_n}(\theta^2)$ lifts $2$-to-$1$ onto
+$\Fix_{\Closed(n)}(r^{2t})$, which by \cref{prop:cyclic-lift}(1)--(2) bijects
+onto the set $\mathcal{A}_t$ of opposite-color marked meanders
+$((P, Q), f_P, f_Q)$ of order~$t$. Therefore
+$U_{2^a t} \equiv \frac{1}{2}|\mathcal{A}_t| \pmod 4$.
+
+At $t = 1$, $|\mathcal{A}_1| = 2$ gives $U_{2^a} \equiv 1 \pmod 4$. For odd
+$t \ge 3$, act on $\mathcal{A}_t$ by $\langle r^t, s_0, \tau \rangle \cong \Z_2^3$.
+At odd~$t$, $r^t$ and $s_0$ flip face colors while $s_t = r^t s_0$ preserves
+them: (i)~$r^t, s_0, \tau, s_t\tau$ have empty fixed sets (color flip on $r^t$,
+freeness of $s_0, \tau$, and color preservation on $s_t\tau$); (ii)~$r^t\tau$
+and $s_0\tau$ swap pages while flipping colors, giving $(t+1)H_t$ and
+$(t+1)V_t$ fixed markings; (iii)~$s_t$ is conjugate by $r^{(t-1)/2}$ to $s_e$,
+and on any $s_e$-invariant $(P, Q) \in \Closed(t)$ the orientation-reversing
+reflection $s_e$ on the single $2t$-cycle fixes two edges across $P \cup Q$
+while odd~$t$ forces an odd number of $s_e$-fixed chords per page, leaving a
+unique $s_e$-fixed chord---and hence unique $s_e$-fixed black (gap~$0$) and white
+(gap~$t$) faces---on each page, giving $2 I_t$ fixed markings. The $\Z_2^3$
+Burnside congruence of \cref{def:dihedral} divided by~$2$ gives
+\[
+  \tfrac{1}{2}|\mathcal{A}_t| + \tfrac{t+1}{2}(H_t + V_t) + I_t \equiv 0 \pmod 4.
+\]
+By \cref{prop:even-closed-mod4,prop:odd-bridge}, $V_t \equiv \Closed(t)$ and
+$H_t \equiv I_t \equiv \Closed((t+1)/2) \pmod 4$ are all even. For
+$t \equiv 1 \pmod 4$, $(t+1)/2$ is odd, so $H_t + I_t \equiv 0 \pmod 4$ and
+$U_{2^a t} \equiv V_t \equiv \Closed(t) \equiv 2 D((t-1)/4) \pmod 4$ by
+\cref{thm:mod4-closed-forms}(1). For $t \equiv 3 \pmod 4$, $(t+1)/2$ is even,
+so $\frac{t+1}{2}(H_t + V_t) \equiv 0 \pmod 4$ and
+$U_{2^a t} \equiv I_t \equiv \Closed((t+1)/2) \equiv 2 P(t+1) \pmod 4$.
+Multiplying by the odd factor $h + 1$ for even~$h$ yields the quotient formula.
+\end{proof}
+
+\begin{proposition}[Odd crossings, marked arches, and parity]\label{prop:open-basics}
+\lean{ModuloFourMeanders.openMeanderCount_one,ModuloFourMeanders.openMeanderCount_two,ModuloFourMeanders.openMeanderCount_three,ModuloFourMeanders.openMeanderCount_four,ModuloFourMeanders.openMeanderOddEquivClosed,ModuloFourMeanders.openMeanderCount_odd,ModuloFourMeanders.openMeanderEvenEquivMarkedClosed,ModuloFourMeanders.openMeanderCount_even_eq_sum,ModuloFourMeanders.openMeanderCount_mod_two}\leanok
+\uses{def:meanders,def:dihedral,prop:unordered-closed-mod4}
+For all $m, N \ge 1$:
+\begin{enumerate}[label=(\arabic*)]
+  \item $\Open(2m-1) = \Closed(m)$.
+  \item $\Open(2m)$ bijects onto closed meanders $(P, Q) \in \Closed(m)$ with a
+    marked exterior arch of $Q$, so $E(m) = \sum_{(P, Q) \in \Closed(m)} \mathrm{ext}(Q)$.
+  \item $\Open(N) \equiv P(N) \pmod 2$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)~Deleting site $2m - 1$ from $(P, Q) \in \Closed(m)$ turns $P(2m-1)$ and
+$Q(2m-1)$ into exposed defects and the $2m$-cycle into a spanning path;
+appending site $2m - 1$ to close both defects inverts the map.
+(2)~Closing the two exposed lower defects $e_1 < e_2$ of $(P, Q) \in \Open(2m)$
+into an exterior arch $\{e_1, e_2\}$ closes the spanning path into a single
+$2m$-cycle, inverted by deleting the marked exterior arch.
+(3)~At odd $N = 2m - 1$, $\Open(2m-1) = \Closed(m)$ is odd iff $m = 1$ (since
+$2 \mid \Closed(m)$ for $m \ge 2$). At even $N = 2m$, linear reversal
+$i \mapsto 2m - 1 - i$ acts on $\Open(2m)$; a fixed diagram folds onto
+$\{0, \dots, m-1\}$ by making every through chord an exposed defect. A folded
+half-overlay with $p$ exposed ends and $\ell$ closed circuits lifts to
+$p/2 + 2\ell$ components, so connectivity forces $\ell = 0$ and $p = 2$,
+producing $\Open(m)$ in both parities of~$m$. Thus $\Open(2m) \equiv \Open(m) \pmod 2$,
+and strong induction yields $\Open(N) \equiv P(N) \pmod 2$.
+\end{proof}
+
+Cutting the marked lower page $\widehat{Q}$ of $(P, \widehat{Q}, \{p, q\})$
+immediately after $q$ splits $\widehat{Q}$ into a nonempty perfect prefix of
+length $2i$ and a perfect suffix of length $2(m - i)$ ($1 \le i \le m$),
+recovering the marked arch as the chord ending at $2i - 1$. Writing $T(i, j)$
+for the count of closed meanders whose lower page splits into consecutive
+perfect blocks of lengths $2i$ and $2j$ ($i + j = m$), rotation by $2i$ gives
+\[
+  E(m) = \Closed(m) + \sum_{i=1}^{m-1} T(i, m-i), \qquad T(i, j) = T(j, i).
+\]
+
+\begin{proposition}[Open meanders of order $2 \bmod 4$]\label{prop:open-odd-half}
+\lean{ModuloFourMeanders.openMeanderCount_two_mul_odd_mod_four}\leanok
+\uses{prop:open-basics}
+For every odd integer $m \ge 1$,
+$\Open(2m) \equiv \Closed(m) + 2\bigl(P(m+1) - \one[m = 1]\bigr) \pmod 4$.
+\end{proposition}
+
+\begin{proof}
+At $m = 1$, $\Open(2) = \Closed(1) = 1$. For odd $m \ge 3$, pair
+$T(i, m-i) = T(m-i, i)$ by putting the even half-block length $2a$ first
+($1 \le a \le (m-1)/2$), so
+$E(m) \equiv \Closed(m) + 2 \sum_{a=1}^{(m-1)/2} T(2a, m - 2a) \pmod 4$. On
+$T(2a, m - 2a)$, the in-place block reflection $v_a(x) = 4a - 1 - x \pmod{2m}$
+folds fixed diagrams onto $m$ sites: a perfect lower prefix of length $2a$, an
+odd lower suffix with one exposed defect, and an upper half-page with one
+exposed defect forming a spanning path. Appending a rightmost site closes both
+defects into a closed meander of order $(m+1)/2$ with a lower return strictly
+preceding its final exterior arch. Summing over $a$ gives
+$\sum_{a=1}^{(m-1)/2} T(2a, m-2a) \equiv E((m+1)/2) - \Closed((m+1)/2) \equiv P(m+1) \pmod 2$
+by \cref{prop:open-basics}(3) and $2 \mid \Closed((m+1)/2)$.
+\end{proof}
+
+For even half-orders $m = 2h$, define the \emph{combined exterior weight}
+\[
+  W(h) = \sum_{(P, Q) \in \Open(2h)} \bigl(\mathrm{ext}(P) + \mathrm{ext}(Q)\bigr),
+\]
+where $\mathrm{ext}(Q)$ counts ordinary chords of $Q$ not enclosed by any other
+chord of $Q$.
+
+\begin{proposition}[Klein four-group reduction for $\Open(4h)$]\label{prop:open-even-half-red}
+\lean{ModuloFourMeanders.openExteriorWeight,ModuloFourMeanders.openMeanderCount_four_mul_mod_four_reduction}\leanok
+\uses{def:dihedral,lem:face-calculus,prop:cyclic-lift,prop:open-basics}
+For every integer $h \ge 1$,
+\[
+  \Open(4h) + 2\,\Open(h)
+  \equiv \Closed(2h) + W(h) + \frac{(h+1)\Closed(h)}{2} + \Open(2h) \pmod 4.
+\]
+\end{proposition}
+
+\begin{proof}
+Act on $\mathcal{T}_{2h} = \bigsqcup_{i=1}^{2h-1} T(i, 2h-i)$ (retaining $i$)
+by the commuting involutions $u$: rotate by $-2i \pmod{4h}$ and swap
+$(i, 2h-i)$, and $v$: reflect each block in place via $x \mapsto 2i - 1 - x \pmod{4h}$.
+Their composite $uv$ sends $x \mapsto -1 - x \pmod{4h}$ and $i \mapsto 2h - i$.
+Evaluating the four fixed sets in \cref{def:dihedral}:
+\begin{itemize}
+  \item \emph{$v$-fixed:} Folding yields an even open half on $2h$ sites with an
+        interior cut: $\mathrm{ext}(P) - 1$ cuts when the lower page is perfect
+        and $\mathrm{ext}(Q) + 1$ cuts when it holds the two exposed ends
+        ($\mathrm{ext}(Q)$ exterior chords plus $2$ singletons). Summing both
+        roles gives $|\Fix(v)| = W(h)$.
+  \item \emph{$u$-fixed:} Here $i = h$, so both pages are $r^{2h}$-invariant
+        with the lower cut at gap~$0$ (exterior black face). By
+        \cref{prop:cyclic-lift}(1)--(2), the quotient is $(P_0, Q_0) \in \Closed(h)$
+        with a freely chosen white face of $P_0$; since $r$ swaps face colors
+        and $b(P_0) + w(P_0) = h + 1$, summing gives
+        $|\Fix(u)| = \frac{h+1}{2}\Closed(h)$.
+  \item \emph{$uv$-fixed and joint:} Here $i = h$ and $uv$ reflects across the
+        seams $0, 2h$, making the folded lower half perfect and the upper half
+        two-defect, giving $|\Fix(uv)| = \Open(2h)$. On $\Fix(uv)$, $v$ acts as
+        linear reversal, whose fixed set bijects onto $\Open(h)$ as in
+        \cref{prop:open-basics}(3).
+\end{itemize}
+Adding $\Closed(2h)$ to both sides proves the congruence.
+\end{proof}
+
+\begin{definition}[Marked-gap and marked semi-meander counts]\label{def:three-gap-counts}
+\lean{ModuloFourMeanders.openUpperReturnPairCount,ModuloFourMeanders.openTwoLowerReturnsCount,ModuloFourMeanders.openHeightOneGapCount,ModuloFourMeanders.markedSemiMeanderCount}\leanok
+\uses{def:meanders}
+A \emph{proper return} of $P \in \mathrm{NC}(h)$ is a nonzero gap
+$0 < j < 2h$ in its exterior face (there are $\mathrm{ext}(P) - 1$ of them);
+$P$ has \emph{height one} at gap~$j$ (necessarily odd) if exactly one chord of
+$P$ encloses gap~$j$. Summing over $(P, Q) \in \Closed(h)$ with
+$e_1 = \mathrm{ext}(P)$ and $e_2 = \mathrm{ext}(Q)$, set
+\begin{align*}
+  X(h) &= \sum (e_1 - 1)(e_2 - 1), &
+  R_{\mathrm{ret}}(h) &= \sum \binom{e_2 - 1}{2}, \\
+  Z(h) &= \sum \#\{j : Q \text{ has height } 1 \text{ at } j\}, &
+  G(h) &= \sum_{P \in \Semi(h)} \mathrm{ext}(P).
+\end{align*}
+\end{definition}
+
+\begin{lemma}[Decomposition of the exterior weight $W(h)$]\label{lem:weight-decomp}
+\lean{ModuloFourMeanders.openExteriorWeight_decomposition}\leanok
+\uses{prop:open-basics,def:three-gap-counts}
+For all $h \ge 1$,
+$W(h) + 3\,\Closed(h) = 3\,\Open(2h) + X(h) + 2 R_{\mathrm{ret}}(h) + Z(h)$.
+\end{lemma}
+
+\begin{proof}
+By \cref{prop:open-basics}(2), $E = \Open(2h) = \sum e_1 = \sum e_2$, and the
+upper weight is $W_U(h) = \sum e_1 e_2 = X(h) + 2E - \Closed(h)$. Opening a
+marked exterior arch $\alpha$ of $Q$ with $c(\alpha)$ immediate child arches
+leaves $e_2 - 1$ other exterior arches and promotes those $c(\alpha)$ children,
+while the height-$1$ gaps beneath $\alpha$ number $c(\alpha) + 1$; summing over
+all exterior arches $\alpha$ gives
+$\sum_\alpha c(\alpha) = \#\{\text{height-}1 \text{ gaps of } Q\} - e_2$, so
+\[
+  W_L(h) = \sum e_2(e_2 - 1) + Z(h) - E
+         = 2 R_{\mathrm{ret}}(h) + E - 2\,\Closed(h) + Z(h).
+\]
+Adding $W_U(h) + W_L(h) = W(h)$ yields the identity.
+\end{proof}
+
+\begin{proposition}[Two lower returns and binary descent]\label{prop:two-lower-returns}
+\lean{ModuloFourMeanders.openTwoLowerReturnsCount_two_mul_mod_two,ModuloFourMeanders.openTwoLowerReturnsCount_two_mul_add_one_mod_two,ModuloFourMeanders.openTwoLowerReturnsCount_mod_two}\leanok
+\uses{prop:open-basics,def:three-gap-counts}
+For every $k \ge 1$, $R_{\mathrm{ret}}(2k) \equiv R_{\mathrm{ret}}(k) \pmod 2$,
+and for $k \ge 0$, $R_{\mathrm{ret}}(2k+1) \equiv P(k+1) - \one[k = 0] \pmod 2$.
+Thus $R_{\mathrm{ret}}(h) \equiv \one[\odd(h) = 2^r - 1,\, r \ge 2] \pmod 2$
+for all $h \ge 1$.
+\end{proposition}
+
+\begin{proof}
+Under linear reversal $x \mapsto 2h - 1 - x$ (gaps $i \mapsto 2h - i$), the
+only fixed unordered pairs of distinct proper returns are mirror pairs
+$\{i, 2h - i\}$ ($0 < i < h$ even), which fold onto a spanning open half on $h$
+sites with a perfect lower prefix of length~$i$:
+\begin{itemize}
+  \item \emph{Odd $h = 2k+1$:} Appending a rightmost site closes both defects
+        into $\Closed(k+1)$ with a return preceding the final exterior arch,
+        giving $R_{\mathrm{ret}}(2k+1) \equiv E(k+1) - \Closed(k+1) \equiv P(k+1) - \one[k=0] \pmod 2$.
+  \item \emph{Even $h = 2k$:} A perfect lower half-page admits
+        $\mathrm{ext}(\text{lower}) - 1$ proper returns (totaling
+        $W_U(k) - E(k)$); a two-defect lower half-page admits any exterior
+        chord before the first defect, which after closing bijects onto
+        unordered pairs of distinct lower exterior arches in $\Closed(k)$
+        (totaling $\sum \binom{e_2}{2} = R_{\mathrm{ret}}(k) + E(k) - \Closed(k)$).
+        Since page swap on $W_U(k)$ fixes only $k = 1$,
+        $W_U(k) \equiv \Closed(k) \pmod 2$, yielding
+        $R_{\mathrm{ret}}(2k) \equiv R_{\mathrm{ret}}(k) \pmod 2$.
+\end{itemize}
+Induction on the $2$-adic valuation of $h$ yields the closed form.
+\end{proof}
+
+\inputprintfigure{fig-open-slit}
+
+\begin{proposition}[Height-one gaps via river--road slitting]\label{prop:height-one-gaps}
+\lean{ModuloFourMeanders.markedSemiMeanderCount_even,ModuloFourMeanders.markedSemiMeanderCount_eq_succ,ModuloFourMeanders.openHeightOneGapCount_even_mod_four,ModuloFourMeanders.openHeightOneGapCount_odd_mod_four}\leanok
+\uses{def:dihedral,def:three-gap-counts,prop:open-basics}
+For every $h \ge 1$, $G(h) = \Semi(h+1)$, and $2 \mid G(h)$ for odd $h \ge 3$.
+Moreover, $Z(h) \equiv 0 \pmod 4$ for even $h \ge 2$, and
+$Z(h) \equiv G(h) + \Open(h) \pmod 4$ for odd $h \ge 3$.
+\end{proposition}
+
+\begin{proof}
+Splitting the marked exterior arch of a diagram in $G(h)$ onto two new extreme
+sites paired by an outer rainbow rung bijects $G(h)$ onto $\Semi(h+1)$. For odd
+$h \ge 3$, $s_e = R_h$ acts freely on $\Semi(h)$ (if $R_h P R_h = P$, then the
+commuting involutions $P$ and $R_h$ have orbits of size at most~$4 < 2h$,
+contradicting connectivity) and preserves exterior arches, so $2 \mid G(h)$.
+
+On the pairs $((P, Q), j)$ counted by $Z(h)$ ($h \ge 2$, $j$ odd), act by the
+commuting involutions $a$: rotate by $-j \pmod{2h}$ (sending $j \mapsto 2h - j$),
+and $b$: reverse both odd blocks via $i \mapsto j - 1 - i \pmod{2h}$ (fixing
+$j$). Any $b$-fixed pair must pair the two fixed block centers on both pages,
+isolating a $2$-cycle; hence $\Fix(b) = \Fix(a) \cap \Fix(b) = \emptyset$. Both
+$a$ and $ab$ require $j = h$, impossible for even~$h$, giving
+$Z(h) \equiv 0 \pmod 4$. For odd $h \ge 3$ ($j = h$):
+\begin{itemize}
+  \item \emph{$ab$-fixed:} $ab$ is linear reversal $i \mapsto 2h - 1 - i$,
+        whose fixed pairs fold onto $\Open(h)$ (automatically height~$1$ at
+        gap~$h$), giving $|\Fix(ab)| = \Open(h)$.
+  \item \emph{$a$-fixed:} $a = r^h$ forces a unique diameter on each page, so
+        quotienting by $r^h$ yields a river circle on $h$ cyclic sites crossed
+        by a spanning road segment from the lower pole to the upper pole, with
+        the seam gap visible from the lower pole (expressing height~$1$ at
+        gap~$h$). Slitting the sphere along the oriented road maps the $h$
+        crossings to the lower rainbow $R_h$ and the river intervals to a
+        semi-meander $P \in \Semi(h)$ marked at the exterior arch of the
+        seam\printfigref{fig:open-slit}; gluing the banks and labeling site~$0$
+        at the first road crossing uniquely inverts the map, giving
+        $|\Fix(a)| = G(h)$.
+\end{itemize}
+Applying \cref{def:dihedral} gives $Z(h) \equiv G(h) + \Open(h) \pmod 4$.
+\end{proof}
+
+\begin{proposition}[Paired proper returns]\label{prop:paired-returns}
+\lean{ModuloFourMeanders.openUpperReturnPairCount_even_mod_four,ModuloFourMeanders.openUpperReturnPairCount_odd_mod_four}\leanok
+\uses{def:dihedral,def:three-gap-counts}
+For even $h \ge 2$, $X(h) \equiv 0 \pmod 4$; for odd $h \ge 3$,
+$X(h) + \Semi(h) \equiv G(h) \pmod 4$.
+\end{proposition}
+
+\begin{proof}
+On $X(h)$ (closed meanders $(P, Q)$ with proper returns $i_P, i_Q$), linear
+reversal $s$ and page swap $\tau$ act freely for $h \ge 2$ ($\tau$ cannot fix
+$P = Q$, and $s$-invariance forces a common disconnecting return
+$i_P = i_Q = h$), so $X(h) \equiv |\Fix(s\tau)| \pmod 4$. In an $s\tau$-fixed
+pair, $Q = R_h P R_h$ and $i_Q = 2h - i_P$. Since $PQ = (P R_h)^2$, each
+component of $P \cup R_h$ on $2\ell$ sites contributes $\gcd(2, \ell)$
+components to $P \cup Q$; thus $P \cup Q$ is connected iff $P \in \Semi(h)$ and
+$h$ is odd. Varying the proper return $i_P$ ($\mathrm{ext}(P) - 1$ choices)
+gives $0$ for even~$h$ and $G(h) - \Semi(h)$ for odd $h \ge 3$.
+\end{proof}
+
+\begin{theorem}[Exterior weight modulo $4$]\label{thm:exterior-weight}
+\lean{ModuloFourMeanders.openExteriorWeight_mod_four}\leanok
+\uses{lem:weight-decomp,prop:open-basics,prop:two-lower-returns,prop:height-one-gaps,prop:paired-returns,prop:odd-bridge,prop:even-closed-mod4}
+For every $h \ge 1$,
+$W(h) \equiv \Open(2h) + 2\,\one[\odd(h) = 2^r - 1,\, r \ge 2] \pmod 4$.
+\end{theorem}
+
+\begin{proof}
+At $h = 1$, $W(1) = \Open(2) = 1$. For $h \ge 2$, reducing
+\cref{lem:weight-decomp} modulo~$4$ gives
+$W(h) - \Open(2h) \equiv 2\,\Open(2h) + \Closed(h) + X(h) + Z(h) + 2 R_{\mathrm{ret}}(h) \pmod 4$.
+For even $h \ge 2$, $X(h) \equiv Z(h) \equiv 0 \pmod 4$ and
+$2\,\Open(2h) + \Closed(h) \equiv 2 P(2h) + 2 P(h) \equiv 0 \pmod 4$. For odd
+$h = 2m + 1 \ge 3$, $\Open(2h)$, $\Open(h)$, and $G(h)$ are all even, and
+\cref{prop:odd-bridge}(3) with $\Open(h) = \Closed(m+1)$ gives
+$\Closed(h) \equiv \Semi(h) + \Open(h) \pmod 4$; hence
+$\Closed(h) + X(h) + Z(h) \equiv 2 G(h) + 2\,\Open(h) \equiv 0 \pmod 4$.
+In both parities $W(h) - \Open(2h) \equiv 2 R_{\mathrm{ret}}(h) \pmod 4$, and
+\cref{prop:two-lower-returns} finishes the proof.
+\end{proof}

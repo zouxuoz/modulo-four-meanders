@@ -1,0 +1,66 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.88, >=Stealth,
+  site/.style={circle, fill=black, inner sep=1.4pt},
+  tip/.style={circle, draw=red!75!black, fill=white, thick, inner sep=1.8pt}]
+  % Left panel: Half-turn quotient on h=3 cyclic sites with river and road
+  \begin{scope}[xshift=0cm]
+    % River circle
+    \draw[blue!70!black, thick] (0,0) circle (1.35cm);
+    \node[font=\scriptsize, blue!70!black] at (-1.35,1.35) {river};
+    % Three cyclic crossings at angles 90, 330, 210
+    \coordinate (c0) at (90:1.35);
+    \coordinate (c1) at (330:1.35);
+    \coordinate (c2) at (210:1.35);
+    % Road segment from lower pole (inside) to upper pole (outside), clearing the seam
+    \coordinate (pin) at (0.15,-0.15);
+    \coordinate (pout) at (0,2.10);
+    \draw[red!75!black, very thick]
+      (pin) .. controls (0.2,0.5) .. (c0)
+      .. controls (1.15,1.75) and (1.85,0.2) .. (c1)
+      .. controls (0.45,-1.05) and (-0.45,-1.05) .. (c2)
+      .. controls (-2.25,-0.15) and (-1.85,1.95) .. (pout);
+    \foreach \p in {c0,c1,c2} {
+      \node[site] at (\p) {};
+    }
+    \node[tip] at (pin) {};
+    \node[tip, draw=teal!70!black] at (pout) {};
+    \node[right=3pt, font=\scriptsize, red!75!black] at (pin) {lower pole};
+    \node[above=2pt, font=\scriptsize, teal!70!black] at (pout) {upper pole};
+    % Marked seam gap on river visible from lower pole
+    \draw[orange!85!black, line width=2.4pt] (148:1.35) arc (148:192:1.35);
+    \node[right=4pt, font=\scriptsize, orange!85!black] at (168:1.25) {seam};
+    \node[font=\footnotesize] at (0,-2.0) {(a) Half-turn quotient ($h$ odd)};
+  \end{scope}
+
+  % Arrow between panels
+  \draw[->, thick] (2.25,0.2) -- (3.65,0.2) node[midway, above, font=\scriptsize] {slit road};
+
+  % Right panel: Slit rainbow diagram with marked exterior arch
+  \begin{scope}[xshift=4.25cm, yshift=-0.1cm]
+    \draw[gray!60, thin] (-0.2,0) -- (5.2,0);
+    \foreach \i/\x in {0/0.2, 1/1.1, 2/2.0, 3/2.9, 4/3.8, 5/4.7} {
+      \node[site] (s\i) at (\x,0) {};
+      \node[below=2pt, font=\scriptsize] at (\x,-0.02) {$\i$};
+    }
+    % Lower fixed rainbow R_3
+    \draw[teal!70!black, thick] (0.2,0) .. controls (0.2,-1.3) and (4.7,-1.3) .. (4.7,0);
+    \draw[teal!70!black, thick] (1.1,0) .. controls (1.1,-0.9) and (3.8,-0.9) .. (3.8,0);
+    \draw[teal!70!black, thick] (2.0,0) .. controls (2.0,-0.45) and (2.9,-0.45) .. (2.9,0);
+    % Upper variable page (river intervals), with marked exterior arch {0,3}
+    \draw[orange!85!black, very thick] (0.2,0) .. controls (0.2,0.85) and (2.9,0.85) .. (2.9,0);
+    \node[above, font=\scriptsize, orange!85!black] at (1.55,0.68) {marked exterior arch};
+    \draw[blue!70!black, thick] (1.1,0) .. controls (1.1,0.45) and (2.0,0.45) .. (2.0,0);
+    \draw[blue!70!black, thick] (3.8,0) .. controls (3.8,0.55) and (4.7,0.55) .. (4.7,0);
+    \node[font=\footnotesize] at (2.45,-1.9) {(b) Marked semi-meander in $G(h)$};
+  \end{scope}
+\end{tikzpicture}
+\caption{The half-turn quotient and river--road slitting bijection for odd-order
+height-one cuts (\cref{prop:height-one-gaps}): (a)~quotienting an $a$-fixed closed
+pair at odd order $h$ produces a river circle crossed $h$ times by a spanning road
+segment from the lower pole to the upper pole, with a seam gap visible from the
+lower pole; (b)~slitting along the oriented road maps the $h$ crossings to the
+fixed lower rainbow $R_h$ and the river arcs to a semi-meander marked at an
+exterior arch ($|G(h)| = \Semi(h+1)$).}
+\label{fig:open-slit}
+\end{figure}

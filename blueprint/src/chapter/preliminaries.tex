@@ -1,0 +1,126 @@
+\section{Combinatorial Preliminaries, Faces, and Cyclic Lifts}\label{sec:preliminaries}
+
+\begin{definition}[Noncrossing matchings and the three meander families]\label{def:meanders}
+\lean{ModuloFourMeanders.NCMatching,ModuloFourMeanders.NCDefectMatching,ModuloFourMeanders.NCPartialMatching,ModuloFourMeanders.IsOverlayConnected,ModuloFourMeanders.rainbow,ModuloFourMeanders.ClosedMeander,ModuloFourMeanders.closedMeanderCount,ModuloFourMeanders.SemiMeander,ModuloFourMeanders.semiMeanderCount,ModuloFourMeanders.OpenMeander,ModuloFourMeanders.openMeanderCount}\leanok
+For $n \ge 1$, a \emph{noncrossing perfect matching} on $\{0, \dots, 2n-1\}$ is
+a fixed-point-free involution $P$ with no four indices $a < b < c < d$
+satisfying $P(a) = c$ and $P(b) = d$; write $\mathrm{NC}(n)$ for this set. More
+generally, for $N \ge 1$, a \emph{noncrossing partial matching with exposed
+defects} on $\{0, \dots, N-1\}$ is a noncrossing involution $P$ in which no
+chord $\{a, P(a)\}$ ($a < P(a)$) encloses a fixed point $x$, with
+$\mathrm{def}(P) = \#\{i : P(i) = i\}$. Two involutions $f, g$ on a finite set
+$V$ are \emph{overlay-connected} if $u \sim v \iff v = f(u) \text{ or } v = g(u)$
+has a single component on~$V$.
+\begin{itemize}
+  \item A \emph{closed meander} of order $n \ge 1$ is an overlay-connected pair
+        $(P, Q) \in \mathrm{NC}(n)^2$, counted by $\Closed(n)$ ($\Closed(0)=0$).
+  \item With the \emph{rainbow matching} $R_N(i) = 2N - 1 - i$ in
+        $\mathrm{NC}(N)$, a \emph{semi-meander} of order $N \ge 1$ is a
+        matching $P \in \mathrm{NC}(N)$ with $P \cup R_N$ connected, counted by
+        $\Semi(N)$ ($\Semi(0) = 0$).
+  \item An \emph{open meander} of crossing order $N \ge 1$ is an
+        overlay-connected pair $(P, Q)$ of exposed-defect partial matchings on
+        $\{0, \dots, N-1\}$ with $\mathrm{def}(P) = N \bmod 2$ and
+        $\mathrm{def}(Q) = 2 - (N \bmod 2)$, counted by $\Open(N)$
+        ($\Open(0) = 0$). In the OEIS~A005316 convention, the open curve enters
+        from $-\infty$ on a fixed side of the oriented river, so both ends lie
+        on the lower page at even~$N$ (avoiding mirror double-counting) and
+        $P \cup Q$ forms a single spanning path. Direct enumeration gives
+        $\Open(1..4) = 1, 1, 2, 3$.
+  \item A \emph{noncrossing single-defect matching} on $\{0, \dots, 2m\}$ is a
+        noncrossing involution $Q$ with a unique (possibly enclosed) fixed
+        point $x = \mathrm{defect}(Q)$.
+\end{itemize}
+\end{definition}
+
+Every chord $\{a, P(a)\}$ of $P \in \mathrm{NC}(n)$ encloses an even number of
+sites, so $P(a) \not\equiv a \pmod 2$, and every $P \in \mathrm{NC}(n)$
+($n \ge 1$) has an adjacent chord $\{a, a+1\}$. A chord $\{p, q\}$ ($p < q$) of
+$P$ is an \emph{exterior arch} if no chord $\{a, b\}$ of $P$ satisfies
+$a < p < q < b$.
+
+\begin{definition}[Dihedral actions and orbit congruences]\label{def:dihedral}
+\lean{ModuloFourMeanders.rotPerm,ModuloFourMeanders.reflVertexPerm,ModuloFourMeanders.reflEdgePerm,ModuloFourMeanders.halfTurnPerm,ModuloFourMeanders.card_mod_two_of_free_involution,ModuloFourMeanders.card_mod_two_of_involution,ModuloFourMeanders.card_mod_four_of_commuting_involutions,ModuloFourMeanders.card_mod_four_of_klein_four_general,ModuloFourMeanders.card_mod_eight_of_z2_cube,ModuloFourMeanders.card_mod_four_of_pow_two_perm}\leanok
+\uses{def:meanders}
+On $\Z/2n\Z$, define the rotation $r(i) = i + 1$, half-turn $r^n(i) = i + n$,
+vertex reflection $s_0(i) = -i$ (fixing $0$ and $n$), edge reflection
+$s_e(i) = 2n - 1 - i = R_n(i)$, and $s_n = r^n s_0$ ($s_n(i) = n - i$). All
+preserve cyclic noncrossing and overlay connectivity, as does page swap
+$\tau(P, Q) = (Q, P)$. On any finite set~$X$: (i)~an involution $f$ satisfies
+$|X| \equiv |\Fix(f)| \pmod 2$ (so $2 \mid |X|$ if $f$ is free); (ii)~two
+commuting involutions $u, v$ satisfy the Klein four-group congruence
+\[
+  |X| + 2|\Fix(u) \cap \Fix(v)|
+  \equiv |\Fix(u)| + |\Fix(v)| + |\Fix(uv)| \pmod 4
+\]
+(checked on orbits of sizes $1, 2, 4$; if $u$ is free,
+$|X| \equiv |\Fix(v)| + |\Fix(uv)| \pmod 4$); (iii)~three commuting involutions
+satisfy $\sum_{w \in \Z_2^3} |\Fix(w)| \equiv 0 \pmod 8$; and (iv)~any
+permutation $\theta$ with $\theta^{2^{a+1}} = \mathrm{id}$ satisfies
+$|X| \equiv |\Fix(\theta^2)| \pmod 4$. For $n \ge 2$, both $\tau$ and $s_0$
+act freely on $\Closed(n)$ (since $P = Q$ gives $n \ge 2$ two-cycles, while
+$s_0$-invariance forces $P(0) = Q(0) = n$, isolating $\{0, n\}$).
+\end{definition}
+
+\begin{lemma}[Boundary-gap face calculus]\label{lem:face-calculus}
+\lean{ModuloFourMeanders.faceStep,ModuloFourMeanders.Face,ModuloFourMeanders.blackFaceCount,ModuloFourMeanders.whiteFaceCount,ModuloFourMeanders.blackFaceCount_add_whiteFaceCount,ModuloFourMeanders.blackFaceCount_snd_eq_whiteFaceCount_fst}\leanok
+\uses{def:meanders}
+For $P \in \mathrm{NC}(n)$ ($n \ge 1$), the \emph{face step}
+$\sigma_P(i) = P(i) + 1 \pmod{2n}$ on boundary gaps $\Z/2n\Z$ (gap $i$ lies
+between $i-1$ and $i$) preserves gap parity. Call an orbit of $\sigma_P$ a
+\emph{black} face if its gaps are even and a \emph{white} face if its gaps are
+odd, with counts $b(P)$ and $w(P)$. Then:
+(1)~$b(P) + w(P) = n + 1$;
+(2)~$b(R_m) = \lfloor m/2 \rfloor + 1$ and $w(R_m) = \lceil m/2 \rceil$;
+(3)~for every closed meander $(P, Q) \in \Closed(n)$, $b(Q) = w(P)$ and
+$w(Q) = b(P)$.
+\end{lemma}
+
+\begin{proof}
+(1)~The faces biject with the exterior face at gap~$0$ together with the $n$
+interior faces at gaps $a+1$ for left endpoints $a < P(a)$. (2)~The orbits of
+$\sigma_{R_m}(i) = 2m - i \pmod{2m}$ are $\{0\}$, $\{m\}$ (color $m \bmod 2$),
+and pairs $\{j, 2m-j\}$ ($1 \le j < m$). (3)~Form the bipartite incidence graph
+on black faces of $P$ and $Q$ with one edge per even gap $2i$ joining its
+incident faces. Moving across a chord of $P$ or $Q$ preserves the incident face
+on that page, so connectivity of $P \cup Q$ implies this graph is connected;
+hence $b(P) + b(Q) \le n + 1$. Similarly $w(P) + w(Q) \le n + 1$. Summing
+against $(b(P)+w(P)) + (b(Q)+w(Q)) = 2n + 2$ forces equality in both bounds, so
+$b(Q) = n + 1 - b(P) = w(P)$.
+\end{proof}
+
+\begin{proposition}[Cyclic $q$-fold lift and monodromy parity]\label{prop:cyclic-lift}
+\lean{ModuloFourMeanders.liftMatching,ModuloFourMeanders.rotInvariantEquiv,ModuloFourMeanders.isOverlayConnected_liftMatching_pow_two_iff,ModuloFourMeanders.rainbow_two_mul_eq_lift}\leanok
+\uses{lem:face-calculus,def:dihedral}
+Let $q \ge 2$ be even and $m \ge 1$.
+\begin{enumerate}[label=(\arabic*)]
+  \item Cutting $P_0 \in \mathrm{NC}(m)$ at any gap $g \in f$ of a face
+        $f \in \mathrm{Face}(P_0)$, concatenating $q$ linear copies on
+        $\Z/2qm\Z$, and rotating forward by $g$ defines
+        $\mathrm{lift}_q(P_0, f) \in \mathrm{NC}(qm)$ independently of $g$,
+        bijecting $\{(P_0, f)\}$ onto $\{P \in \mathrm{NC}(qm) : r^{2m} P r^{-2m} = P\}$.
+  \item For $q = 2^a$ ($a \ge 1$), the overlay
+        $\mathrm{lift}_{2^a}(P_0, f_P) \cup \mathrm{lift}_{2^a}(Q_0, f_Q)$ is
+        connected iff $P_0 \cup Q_0$ is connected and
+        $\mathrm{color}(f_P) \neq \mathrm{color}(f_Q)$.
+  \item At $q = 2$, $R_{2m} = \mathrm{lift}_2(R_m, f_{\mathrm{tip}})$, where
+        $f_{\mathrm{tip}} = \{m\}$ has color $m \bmod 2$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)~Since $2m$ is even, $r^{2m}$ preserves site parity, so no chord of an
+$r^{2m}$-invariant matching $P \in \mathrm{NC}(qm)$ joins sites in the same
+$r^{2m}$-orbit. Each chord therefore encloses a unique shorter arc of length
+$< 2m$, and cutting between pockets of the central invariant face decomposes
+$P$ into $q$ copies of $P_0 \in \mathrm{NC}(m)$; changing $g$ within its
+$\sigma_{P_0}$-orbit merely moves a chord across $2m$.
+(2)~A connected lift requires a connected quotient $P_0 \cup Q_0$, and over a
+single $2m$-cycle the $2^a$-sheeted cover is a single cycle iff its total sheet
+monodromy $\Delta \in \Z/2^a\Z$ is odd. In the cut at gap~$0$, a chord of $P_0$
+shifts sheet by $\pm 1 \equiv 1 \pmod 2$ iff it separates $0$ from $g_P \in f_P$;
+counting endpoints in $\{0, \dots, g_P - 1\}$ shows this count is
+$g_P \pmod 2$. Summing over $P_0, Q_0$ yields $\Delta \equiv g_P + g_Q \pmod 2$,
+which is odd iff $f_P$ and $f_Q$ have opposite colors. (3)~Immediate from
+$R_{2m}(i) = 4m - 1 - i$.
+\end{proof}

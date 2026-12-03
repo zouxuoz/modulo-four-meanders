@@ -1,0 +1,65 @@
+\section{Lean 4 Declaration Map}\label{app:decls}
+
+Every definition, lemma, proposition, and theorem in this paper has been
+formalized unconditionally in Lean~4 (version \texttt{4.34.1} with Mathlib)
+with zero \texttt{sorry}s, zero custom axioms, and zero \texttt{native\_decide}
+in the library. All public declarations live in namespace
+\texttt{ModuloFourMeanders}.
+
+\medskip
+{\small
+\noindent\begin{tabular}{@{}ll@{}}
+\toprule
+Paper reference & Lean 4 declaration (\texttt{ModuloFourMeanders.*}) \\
+\midrule
+\cref{def:meanders} & \texttt{NCMatching}, \texttt{NCDefectMatching}, \texttt{NCPartialMatching}, \\
+                    & \texttt{ClosedMeander}, \texttt{SemiMeander}, \texttt{OpenMeander}, \\
+                    & \texttt{closedMeanderCount}, \texttt{semiMeanderCount}, \texttt{openMeanderCount} \\
+\cref{def:dihedral} & \texttt{rotPerm}, \texttt{reflVertexPerm}, \texttt{reflEdgePerm}, \texttt{halfTurnPerm}, \\
+                    & \texttt{card\_mod\_two\_of\_involution}, \texttt{card\_mod\_four\_of\_klein\_four\_general}, \\
+                    & \texttt{card\_mod\_eight\_of\_z2\_cube}, \texttt{card\_mod\_four\_of\_pow\_two\_perm} \\
+\cref{lem:face-calculus} & \texttt{faceStep}, \texttt{Face}, \texttt{blackFaceCount}, \texttt{whiteFaceCount}, \\
+                         & \texttt{blackFaceCount\_add\_whiteFaceCount}, \texttt{blackFaceCount\_snd\_eq\_whiteFaceCount\_fst} \\
+\cref{prop:cyclic-lift} & \texttt{liftMatching}, \texttt{rotInvariantEquiv}, \\
+                        & \texttt{isOverlayConnected\_liftMatching\_pow\_two\_iff} \\
+\cref{prop:even-closed-mod4} & \texttt{closedMeanderCount\_even\_mod\_four} \\
+\cref{def:slit-disk} & \texttt{oddRainbow}, \texttt{DiskDiagram}, \texttt{NormDisk}, \texttt{ExposedDisk} \\
+\cref{prop:odd-bridge} & \texttt{closedMeanderCount\_odd\_bridge\_mod\_four} \\
+\cref{prop:even-semi-rec} & \texttt{semiMeanderCount\_even\_rec\_mod\_four} \\
+\cref{def:marked-diagram} & \texttt{MarkedDiagram}, \texttt{RightMarkedDiagram} \\
+\cref{lem:tutte-deletion} & \texttt{normDiskSuccEquiv}, \texttt{normDisk\_succ\_card\_eq\_two}, \\
+                         & \texttt{normDisk\_succ\_card\_mod\_two} \\
+\cref{thm:rainbow-fold} & \texttt{markedDiagramEquivRight}, \texttt{rainbowFoldInvolution}, \\
+                        & \texttt{markedDiagram\_card\_one}, \texttt{markedDiagram\_card\_even} \\
+\cref{thm:odd-shift} & \texttt{odd\_meander\_shift\_congruence} \\
+\cref{prop:closed-forms} & \texttt{closedMeanderCount\_mod\_four}, \texttt{semiMeanderCount\_mod\_four} \\
+\cref{prop:quartic} & \texttt{semiOddSeries\_quartic\_eq\_zero}, \texttt{closedOddSeries\_quartic\_eq\_zero}, \\
+                    & \texttt{semiQuarticPoly\_irreducible}, \texttt{semiQuarticPoly\_irreducible\_ratFunc}, \\
+                    & \texttt{closedQuarticPoly\_irreducible}, \texttt{closedQuarticPoly\_irreducible\_ratFunc}, \\
+                    & \texttt{semiOddSeries\_unique\_root} \\
+\cref{prop:kernels-density} & \texttt{closedMod4\_twoKernel\_card}, \texttt{semiMod4\_twoKernel\_card}, \\
+                            & \texttt{closedMod4\_support\_card\_le}, \texttt{semiMod4\_support\_card\_le}, \\
+                            & \texttt{closedMod4\_density\_zero}, \texttt{semiMod4\_density\_zero} \\
+\cref{prop:unordered-closed-mod4} & \texttt{UnorderedClosedMeander}, \texttt{unorderedClosedMeanderCount}, \\
+                                  & \texttt{unorderedClosedMeanderCount\_pow\_two\_mul\_mod\_four}, \\
+                                  & \texttt{half\_succ\_mul\_closedMeanderCount\_mod\_four} \\
+\cref{prop:open-basics} & \texttt{openMeanderCount\_odd}, \texttt{openMeanderCount\_even\_eq\_sum}, \\
+                        & \texttt{openMeanderCount\_mod\_two} \\
+\cref{prop:open-odd-half} & \texttt{openMeanderCount\_two\_mul\_odd\_mod\_four} \\
+\cref{prop:open-even-half-red} & \texttt{openExteriorWeight}, \texttt{openMeanderCount\_four\_mul\_mod\_four\_reduction} \\
+\cref{lem:weight-decomp} & \texttt{openExteriorWeight\_decomposition} \\
+\cref{prop:two-lower-returns} & \texttt{openTwoLowerReturnsCount\_mod\_two} \\
+\cref{prop:height-one-gaps} & \texttt{markedSemiMeanderCount\_eq\_succ}, \texttt{openHeightOneGapCount\_even\_mod\_four}, \\
+                            & \texttt{openHeightOneGapCount\_odd\_mod\_four} \\
+\cref{prop:paired-returns} & \texttt{openUpperReturnPairCount\_even\_mod\_four}, \texttt{openUpperReturnPairCount\_odd\_mod\_four} \\
+\cref{thm:exterior-weight} & \texttt{openExteriorWeight\_mod\_four} \\
+\cref{thm:open-mod4} & \texttt{openMeanderCount\_mod\_four} \\
+\cref{prop:open-octic} & \texttt{openHighOcticPoly\_eval\_openHighSeries}, \texttt{openHighOcticPoly\_irreducible}, \\
+                       & \texttt{openHighOcticPoly\_irreducible\_ratFunc}, \texttt{openOddHighQuarticPoly\_irreducible\_ratFunc} \\
+\cref{prop:open-kernels-density} & \texttt{openMod4\_twoKernel\_card}, \texttt{openHighBit\_twoKernel\_card}, \\
+                                 & \texttt{openLowBit\_twoKernel\_card}, \texttt{openOddHigh\_twoKernel\_card}, \\
+                                 & \texttt{openEvenHigh\_twoKernel\_card}, \texttt{openMod4\_support\_card\_le}, \\
+                                 & \texttt{openMod4\_support\_card\_ge}, \texttt{openMod4\_density\_zero} \\
+\bottomrule
+\end{tabular}
+}

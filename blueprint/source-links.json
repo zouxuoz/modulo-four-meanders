@@ -1,0 +1,578 @@
+{
+  "ModuloFourMeanders.ClosedMeander": {
+    "line": 218,
+    "path": "ModuloFourMeanders/Core/Defs.lean"
+  },
+  "ModuloFourMeanders.DiskDiagram": {
+    "line": 246,
+    "path": "ModuloFourMeanders/Core/Defs.lean"
+  },
+  "ModuloFourMeanders.ExposedDisk": {
+    "line": 267,
+    "path": "ModuloFourMeanders/Core/Defs.lean"
+  },
+  "ModuloFourMeanders.Face": {
+    "line": 190,
+    "path": "ModuloFourMeanders/Core/Symmetry.lean"
+  },
+  "ModuloFourMeanders.IsOverlayConnected": {
+    "line": 131,
+    "path": "ModuloFourMeanders/Core/Defs.lean"
+  },
+  "ModuloFourMeanders.MarkedDiagram": {
+    "line": 287,
+    "path": "ModuloFourMeanders/Core/Defs.lean"
+  },
+  "ModuloFourMeanders.NCDefectMatching": {
+    "line": 108,
+    "path": "ModuloFourMeanders/Core/Defs.lean"
+  },
+  "ModuloFourMeanders.NCMatching": {
+    "line": 11,
+    "path": "ModuloFourMeanders/Core/Defs.lean"
+  },
+  "ModuloFourMeanders.NCPartialMatching": {
+    "line": 397,
+    "path": "ModuloFourMeanders/Core/Defs.lean"
+  },
+  "ModuloFourMeanders.NormDisk": {
+    "line": 255,
+    "path": "ModuloFourMeanders/Core/Defs.lean"
+  },
+  "ModuloFourMeanders.NormExposed": {
+    "line": 271,
+    "path": "ModuloFourMeanders/Core/Defs.lean"
+  },
+  "ModuloFourMeanders.NormUnexposed": {
+    "line": 275,
+    "path": "ModuloFourMeanders/Core/Defs.lean"
+  },
+  "ModuloFourMeanders.OpenMeander": {
+    "line": 422,
+    "path": "ModuloFourMeanders/Core/Defs.lean"
+  },
+  "ModuloFourMeanders.RightMarkedDiagram": {
+    "line": 7,
+    "path": "ModuloFourMeanders/Mod4/RainbowFold.lean"
+  },
+  "ModuloFourMeanders.SemiMeander": {
+    "line": 225,
+    "path": "ModuloFourMeanders/Core/Defs.lean"
+  },
+  "ModuloFourMeanders.UnorderedClosedMeander": {
+    "line": 107,
+    "path": "ModuloFourMeanders/Mod4/UnorderedClosed.lean"
+  },
+  "ModuloFourMeanders.blackFaceCount": {
+    "line": 211,
+    "path": "ModuloFourMeanders/Core/Symmetry.lean"
+  },
+  "ModuloFourMeanders.blackFaceCount_add_whiteFaceCount": {
+    "line": 524,
+    "path": "ModuloFourMeanders/Core/Symmetry.lean"
+  },
+  "ModuloFourMeanders.blackFaceCount_snd_eq_whiteFaceCount_fst": {
+    "line": 688,
+    "path": "ModuloFourMeanders/Core/Symmetry.lean"
+  },
+  "ModuloFourMeanders.card_mod_eight_of_z2_cube": {
+    "line": 291,
+    "path": "ModuloFourMeanders/Core/Symmetry.lean"
+  },
+  "ModuloFourMeanders.card_mod_four_of_commuting_involutions": {
+    "line": 325,
+    "path": "ModuloFourMeanders/Core/Symmetry.lean"
+  },
+  "ModuloFourMeanders.card_mod_four_of_klein_four_general": {
+    "line": 362,
+    "path": "ModuloFourMeanders/Core/Symmetry.lean"
+  },
+  "ModuloFourMeanders.card_mod_four_of_pow_two_perm": {
+    "line": 244,
+    "path": "ModuloFourMeanders/Core/Symmetry.lean"
+  },
+  "ModuloFourMeanders.card_mod_two_of_free_involution": {
+    "line": 36,
+    "path": "ModuloFourMeanders/Core/Defs.lean"
+  },
+  "ModuloFourMeanders.card_mod_two_of_involution": {
+    "line": 348,
+    "path": "ModuloFourMeanders/Core/Symmetry.lean"
+  },
+  "ModuloFourMeanders.closedMeanderCount": {
+    "line": 222,
+    "path": "ModuloFourMeanders/Core/Defs.lean"
+  },
+  "ModuloFourMeanders.closedMeanderCount_even": {
+    "line": 817,
+    "path": "ModuloFourMeanders/Mod4/UnorderedClosed.lean"
+  },
+  "ModuloFourMeanders.closedMeanderCount_even_mod_four": {
+    "line": 377,
+    "path": "ModuloFourMeanders/Mod4/EvenClosed.lean"
+  },
+  "ModuloFourMeanders.closedMeanderCount_mod_four": {
+    "line": 450,
+    "path": "ModuloFourMeanders/Mod4/ClosedForms.lean"
+  },
+  "ModuloFourMeanders.closedMeanderCount_mod_four_eq_vertexReflCount": {
+    "line": 81,
+    "path": "ModuloFourMeanders/Mod4/EvenClosed.lean"
+  },
+  "ModuloFourMeanders.closedMeanderCount_odd_bridge_mod_four": {
+    "line": 626,
+    "path": "ModuloFourMeanders/Mod4/OddBridge.lean"
+  },
+  "ModuloFourMeanders.closedMeanderCount_odd_mod_four_eq_two_mul_normUnexposed": {
+    "line": 974,
+    "path": "ModuloFourMeanders/Mod4/OddBridge.lean"
+  },
+  "ModuloFourMeanders.closedMod4_density_zero": {
+    "line": 202,
+    "path": "ModuloFourMeanders/Corollaries/QuarticAndDensity.lean"
+  },
+  "ModuloFourMeanders.closedMod4_support_card_le": {
+    "line": 188,
+    "path": "ModuloFourMeanders/Corollaries/QuarticAndDensity.lean"
+  },
+  "ModuloFourMeanders.closedMod4_twoKernel_card": {
+    "line": 148,
+    "path": "ModuloFourMeanders/Corollaries/QuarticAndDensity.lean"
+  },
+  "ModuloFourMeanders.closedOddFormulaSeries_unique": {
+    "line": 168,
+    "path": "ModuloFourMeanders/Corollaries/FormulaAlgebra.lean"
+  },
+  "ModuloFourMeanders.closedOddSeries_quad": {
+    "line": 100,
+    "path": "ModuloFourMeanders/Corollaries/QuarticAndDensity.lean"
+  },
+  "ModuloFourMeanders.closedOddSeries_quartic_eq_zero": {
+    "line": 114,
+    "path": "ModuloFourMeanders/Corollaries/QuarticAndDensity.lean"
+  },
+  "ModuloFourMeanders.closedQuarticPoly_eval_closedOddSeries": {
+    "line": 131,
+    "path": "ModuloFourMeanders/Corollaries/QuarticAndDensity.lean"
+  },
+  "ModuloFourMeanders.closedQuarticPoly_irreducible": {
+    "line": 710,
+    "path": "ModuloFourMeanders/Corollaries/FormulaAlgebra.lean"
+  },
+  "ModuloFourMeanders.closedQuarticPoly_irreducible_ratFunc": {
+    "line": 687,
+    "path": "ModuloFourMeanders/Corollaries/FormulaAlgebra.lean"
+  },
+  "ModuloFourMeanders.exposedDisk_card_eq_vertexReflCount": {
+    "line": 504,
+    "path": "ModuloFourMeanders/Mod4/OddBridge.lean"
+  },
+  "ModuloFourMeanders.faceStep": {
+    "line": 180,
+    "path": "ModuloFourMeanders/Core/Symmetry.lean"
+  },
+  "ModuloFourMeanders.halfTurnPerm": {
+    "line": 35,
+    "path": "ModuloFourMeanders/Core/Symmetry.lean"
+  },
+  "ModuloFourMeanders.halfTurnSwapCount_odd_mod_four": {
+    "line": 614,
+    "path": "ModuloFourMeanders/Mod4/OddBridge.lean"
+  },
+  "ModuloFourMeanders.half_succ_mul_closedMeanderCount_mod_four": {
+    "line": 948,
+    "path": "ModuloFourMeanders/Mod4/UnorderedClosed.lean"
+  },
+  "ModuloFourMeanders.isOverlayConnected_liftMatching_pow_two_iff": {
+    "line": 1435,
+    "path": "ModuloFourMeanders/Core/Symmetry.lean"
+  },
+  "ModuloFourMeanders.jSeries": {
+    "line": 189,
+    "path": "ModuloFourMeanders/Corollaries/OpenAlgebra.lean"
+  },
+  "ModuloFourMeanders.jSeries_sq_add_self": {
+    "line": 273,
+    "path": "ModuloFourMeanders/Corollaries/OpenAlgebra.lean"
+  },
+  "ModuloFourMeanders.liftMatching": {
+    "line": 937,
+    "path": "ModuloFourMeanders/Core/Symmetry.lean"
+  },
+  "ModuloFourMeanders.markedDiagramEquivRight": {
+    "line": 77,
+    "path": "ModuloFourMeanders/Mod4/RainbowFold.lean"
+  },
+  "ModuloFourMeanders.markedDiagram_card_even": {
+    "line": 342,
+    "path": "ModuloFourMeanders/Mod4/RainbowFold.lean"
+  },
+  "ModuloFourMeanders.markedDiagram_card_one": {
+    "line": 348,
+    "path": "ModuloFourMeanders/Mod4/RainbowFold.lean"
+  },
+  "ModuloFourMeanders.markedSemiMeanderCount": {
+    "line": 28,
+    "path": "ModuloFourMeanders/Mod4/OpenWeight.lean"
+  },
+  "ModuloFourMeanders.markedSemiMeanderCount_eq_succ": {
+    "line": 2848,
+    "path": "ModuloFourMeanders/Mod4/OpenWeight.lean"
+  },
+  "ModuloFourMeanders.markedSemiMeanderCount_even": {
+    "line": 516,
+    "path": "ModuloFourMeanders/Mod4/OpenWeight.lean"
+  },
+  "ModuloFourMeanders.normDiskSuccEquiv": {
+    "line": 593,
+    "path": "ModuloFourMeanders/Mod4/TutteSurgery.lean"
+  },
+  "ModuloFourMeanders.normDisk_succ_card_eq_two": {
+    "line": 645,
+    "path": "ModuloFourMeanders/Mod4/TutteSurgery.lean"
+  },
+  "ModuloFourMeanders.normDisk_succ_card_mod_two": {
+    "line": 651,
+    "path": "ModuloFourMeanders/Mod4/TutteSurgery.lean"
+  },
+  "ModuloFourMeanders.normDisk_succ_card_mod_two_eq_unexposed": {
+    "line": 351,
+    "path": "ModuloFourMeanders/Mod4/RainbowFold.lean"
+  },
+  "ModuloFourMeanders.oddEdgeReflCount_odd_mod_four": {
+    "line": 620,
+    "path": "ModuloFourMeanders/Mod4/OddBridge.lean"
+  },
+  "ModuloFourMeanders.oddRainbow": {
+    "line": 232,
+    "path": "ModuloFourMeanders/Core/Defs.lean"
+  },
+  "ModuloFourMeanders.odd_meander_shift_congruence": {
+    "line": 27,
+    "path": "ModuloFourMeanders/Mod4/ClosedForms.lean"
+  },
+  "ModuloFourMeanders.openEvenHighFormulaSeries_eq": {
+    "line": 325,
+    "path": "ModuloFourMeanders/Corollaries/OpenAlgebra.lean"
+  },
+  "ModuloFourMeanders.openEvenHighOcticPoly": {
+    "line": 1080,
+    "path": "ModuloFourMeanders/Corollaries/OpenAlgebra.lean"
+  },
+  "ModuloFourMeanders.openEvenHighOcticPoly_eval_openEvenHighSeries": {
+    "line": 110,
+    "path": "ModuloFourMeanders/Corollaries/OpenAlgebraAndDensity.lean"
+  },
+  "ModuloFourMeanders.openEvenHigh_twoKernel_card": {
+    "line": 141,
+    "path": "ModuloFourMeanders/Corollaries/OpenAlgebraAndDensity.lean"
+  },
+  "ModuloFourMeanders.openExteriorWeight": {
+    "line": 39,
+    "path": "ModuloFourMeanders/Mod4/OpenReduction.lean"
+  },
+  "ModuloFourMeanders.openExteriorWeight_decomposition": {
+    "line": 192,
+    "path": "ModuloFourMeanders/Mod4/OpenWeight.lean"
+  },
+  "ModuloFourMeanders.openExteriorWeight_mod_four": {
+    "line": 2747,
+    "path": "ModuloFourMeanders/Mod4/OpenWeight.lean"
+  },
+  "ModuloFourMeanders.openHeightOneGapCount": {
+    "line": 24,
+    "path": "ModuloFourMeanders/Mod4/OpenWeight.lean"
+  },
+  "ModuloFourMeanders.openHeightOneGapCount_even_mod_four": {
+    "line": 754,
+    "path": "ModuloFourMeanders/Mod4/OpenWeight.lean"
+  },
+  "ModuloFourMeanders.openHeightOneGapCount_odd_mod_four": {
+    "line": 2740,
+    "path": "ModuloFourMeanders/Mod4/OpenWeight.lean"
+  },
+  "ModuloFourMeanders.openHighBit_twoKernel_card": {
+    "line": 123,
+    "path": "ModuloFourMeanders/Corollaries/OpenAlgebraAndDensity.lean"
+  },
+  "ModuloFourMeanders.openHighOcticPoly": {
+    "line": 1086,
+    "path": "ModuloFourMeanders/Corollaries/OpenAlgebra.lean"
+  },
+  "ModuloFourMeanders.openHighOcticPoly_eval_openHighSeries": {
+    "line": 94,
+    "path": "ModuloFourMeanders/Corollaries/OpenAlgebraAndDensity.lean"
+  },
+  "ModuloFourMeanders.openHighOcticPoly_irreducible": {
+    "line": 1804,
+    "path": "ModuloFourMeanders/Corollaries/OpenAlgebra.lean"
+  },
+  "ModuloFourMeanders.openHighOcticPoly_irreducible_ratFunc": {
+    "line": 1811,
+    "path": "ModuloFourMeanders/Corollaries/OpenAlgebra.lean"
+  },
+  "ModuloFourMeanders.openHighOcticPoly_natDegree": {
+    "line": 1318,
+    "path": "ModuloFourMeanders/Corollaries/OpenAlgebra.lean"
+  },
+  "ModuloFourMeanders.openHighSeries_eq_interlace": {
+    "line": 88,
+    "path": "ModuloFourMeanders/Corollaries/OpenAlgebraAndDensity.lean"
+  },
+  "ModuloFourMeanders.openLowBit_twoKernel_card": {
+    "line": 129,
+    "path": "ModuloFourMeanders/Corollaries/OpenAlgebraAndDensity.lean"
+  },
+  "ModuloFourMeanders.openLowSeries_eq_formula": {
+    "line": 63,
+    "path": "ModuloFourMeanders/Corollaries/OpenAlgebraAndDensity.lean"
+  },
+  "ModuloFourMeanders.openLowSeries_sq_add_self": {
+    "line": 68,
+    "path": "ModuloFourMeanders/Corollaries/OpenAlgebraAndDensity.lean"
+  },
+  "ModuloFourMeanders.openMeanderCount": {
+    "line": 431,
+    "path": "ModuloFourMeanders/Core/Defs.lean"
+  },
+  "ModuloFourMeanders.openMeanderCount_even_eq_sum": {
+    "line": 255,
+    "path": "ModuloFourMeanders/Mod4/OpenReduction.lean"
+  },
+  "ModuloFourMeanders.openMeanderCount_four": {
+    "line": 53,
+    "path": "ModuloFourMeanders/Mod4/OpenReduction.lean"
+  },
+  "ModuloFourMeanders.openMeanderCount_four_mul_mod_four_reduction": {
+    "line": 1694,
+    "path": "ModuloFourMeanders/Mod4/OpenReduction.lean"
+  },
+  "ModuloFourMeanders.openMeanderCount_mod_four": {
+    "line": 163,
+    "path": "ModuloFourMeanders/Mod4/OpenClosedForm.lean"
+  },
+  "ModuloFourMeanders.openMeanderCount_mod_two": {
+    "line": 819,
+    "path": "ModuloFourMeanders/Mod4/OpenReduction.lean"
+  },
+  "ModuloFourMeanders.openMeanderCount_odd": {
+    "line": 469,
+    "path": "ModuloFourMeanders/Mod4/OpenReduction.lean"
+  },
+  "ModuloFourMeanders.openMeanderCount_one": {
+    "line": 44,
+    "path": "ModuloFourMeanders/Mod4/OpenReduction.lean"
+  },
+  "ModuloFourMeanders.openMeanderCount_three": {
+    "line": 50,
+    "path": "ModuloFourMeanders/Mod4/OpenReduction.lean"
+  },
+  "ModuloFourMeanders.openMeanderCount_two": {
+    "line": 47,
+    "path": "ModuloFourMeanders/Mod4/OpenReduction.lean"
+  },
+  "ModuloFourMeanders.openMeanderCount_two_mul_odd_mod_four": {
+    "line": 1289,
+    "path": "ModuloFourMeanders/Mod4/OpenReduction.lean"
+  },
+  "ModuloFourMeanders.openMeanderEvenEquivMarkedClosed": {
+    "line": 247,
+    "path": "ModuloFourMeanders/Mod4/OpenReduction.lean"
+  },
+  "ModuloFourMeanders.openMeanderOddEquivClosed": {
+    "line": 459,
+    "path": "ModuloFourMeanders/Mod4/OpenReduction.lean"
+  },
+  "ModuloFourMeanders.openMod4_density_zero": {
+    "line": 174,
+    "path": "ModuloFourMeanders/Corollaries/OpenAlgebraAndDensity.lean"
+  },
+  "ModuloFourMeanders.openMod4_support_card_ge": {
+    "line": 168,
+    "path": "ModuloFourMeanders/Corollaries/OpenAlgebraAndDensity.lean"
+  },
+  "ModuloFourMeanders.openMod4_support_card_le": {
+    "line": 162,
+    "path": "ModuloFourMeanders/Corollaries/OpenAlgebraAndDensity.lean"
+  },
+  "ModuloFourMeanders.openMod4_twoKernel_card": {
+    "line": 118,
+    "path": "ModuloFourMeanders/Corollaries/OpenAlgebraAndDensity.lean"
+  },
+  "ModuloFourMeanders.openOddHighFormulaSeries_eq": {
+    "line": 306,
+    "path": "ModuloFourMeanders/Corollaries/OpenAlgebra.lean"
+  },
+  "ModuloFourMeanders.openOddHighQuarticPoly": {
+    "line": 1073,
+    "path": "ModuloFourMeanders/Corollaries/OpenAlgebra.lean"
+  },
+  "ModuloFourMeanders.openOddHighQuarticPoly_eval_openOddHighSeries": {
+    "line": 102,
+    "path": "ModuloFourMeanders/Corollaries/OpenAlgebraAndDensity.lean"
+  },
+  "ModuloFourMeanders.openOddHighQuarticPoly_irreducible": {
+    "line": 1954,
+    "path": "ModuloFourMeanders/Corollaries/OpenAlgebra.lean"
+  },
+  "ModuloFourMeanders.openOddHighQuarticPoly_irreducible_ratFunc": {
+    "line": 1961,
+    "path": "ModuloFourMeanders/Corollaries/OpenAlgebra.lean"
+  },
+  "ModuloFourMeanders.openOddHigh_twoKernel_card": {
+    "line": 135,
+    "path": "ModuloFourMeanders/Corollaries/OpenAlgebraAndDensity.lean"
+  },
+  "ModuloFourMeanders.openTwoLowerReturnsCount": {
+    "line": 17,
+    "path": "ModuloFourMeanders/Mod4/OpenWeight.lean"
+  },
+  "ModuloFourMeanders.openTwoLowerReturnsCount_mod_two": {
+    "line": 1426,
+    "path": "ModuloFourMeanders/Mod4/OpenWeight.lean"
+  },
+  "ModuloFourMeanders.openTwoLowerReturnsCount_two_mul_add_one_mod_two": {
+    "line": 1384,
+    "path": "ModuloFourMeanders/Mod4/OpenWeight.lean"
+  },
+  "ModuloFourMeanders.openTwoLowerReturnsCount_two_mul_mod_two": {
+    "line": 1404,
+    "path": "ModuloFourMeanders/Mod4/OpenWeight.lean"
+  },
+  "ModuloFourMeanders.openUpperReturnPairCount": {
+    "line": 13,
+    "path": "ModuloFourMeanders/Mod4/OpenWeight.lean"
+  },
+  "ModuloFourMeanders.openUpperReturnPairCount_even_mod_four": {
+    "line": 355,
+    "path": "ModuloFourMeanders/Mod4/OpenWeight.lean"
+  },
+  "ModuloFourMeanders.openUpperReturnPairCount_odd_mod_four": {
+    "line": 453,
+    "path": "ModuloFourMeanders/Mod4/OpenWeight.lean"
+  },
+  "ModuloFourMeanders.rainbow": {
+    "line": 209,
+    "path": "ModuloFourMeanders/Core/Defs.lean"
+  },
+  "ModuloFourMeanders.rainbowFoldInvolution": {
+    "line": 242,
+    "path": "ModuloFourMeanders/Mod4/RainbowFold.lean"
+  },
+  "ModuloFourMeanders.rainbowFoldInvolution_involutive": {
+    "line": 290,
+    "path": "ModuloFourMeanders/Mod4/RainbowFold.lean"
+  },
+  "ModuloFourMeanders.rainbowFoldInvolution_ne": {
+    "line": 316,
+    "path": "ModuloFourMeanders/Mod4/RainbowFold.lean"
+  },
+  "ModuloFourMeanders.rainbow_two_mul_eq_lift": {
+    "line": 981,
+    "path": "ModuloFourMeanders/Core/Symmetry.lean"
+  },
+  "ModuloFourMeanders.reflEdgePerm": {
+    "line": 29,
+    "path": "ModuloFourMeanders/Core/Symmetry.lean"
+  },
+  "ModuloFourMeanders.reflVertexPerm": {
+    "line": 25,
+    "path": "ModuloFourMeanders/Core/Symmetry.lean"
+  },
+  "ModuloFourMeanders.rotInvariantEquiv": {
+    "line": 1214,
+    "path": "ModuloFourMeanders/Core/Symmetry.lean"
+  },
+  "ModuloFourMeanders.rotPerm": {
+    "line": 32,
+    "path": "ModuloFourMeanders/Core/Symmetry.lean"
+  },
+  "ModuloFourMeanders.semiMeanderCount": {
+    "line": 229,
+    "path": "ModuloFourMeanders/Core/Defs.lean"
+  },
+  "ModuloFourMeanders.semiMeanderCount_even_rec_mod_four": {
+    "line": 865,
+    "path": "ModuloFourMeanders/Mod4/EvenSemi.lean"
+  },
+  "ModuloFourMeanders.semiMeanderCount_mod_four": {
+    "line": 715,
+    "path": "ModuloFourMeanders/Mod4/ClosedForms.lean"
+  },
+  "ModuloFourMeanders.semiMeanderCount_odd_mod_four_eq_two_mul_normDisk": {
+    "line": 969,
+    "path": "ModuloFourMeanders/Mod4/OddBridge.lean"
+  },
+  "ModuloFourMeanders.semiMeander_halfTurn_fixed_card": {
+    "line": 32,
+    "path": "ModuloFourMeanders/Mod4/EvenSemi.lean"
+  },
+  "ModuloFourMeanders.semiMeander_s_fixed_card": {
+    "line": 822,
+    "path": "ModuloFourMeanders/Mod4/EvenSemi.lean"
+  },
+  "ModuloFourMeanders.semiMod4_density_zero": {
+    "line": 209,
+    "path": "ModuloFourMeanders/Corollaries/QuarticAndDensity.lean"
+  },
+  "ModuloFourMeanders.semiMod4_support_card_le": {
+    "line": 195,
+    "path": "ModuloFourMeanders/Corollaries/QuarticAndDensity.lean"
+  },
+  "ModuloFourMeanders.semiMod4_twoKernel_card": {
+    "line": 153,
+    "path": "ModuloFourMeanders/Corollaries/QuarticAndDensity.lean"
+  },
+  "ModuloFourMeanders.semiOddSeries_eq_shift": {
+    "line": 94,
+    "path": "ModuloFourMeanders/Corollaries/QuarticAndDensity.lean"
+  },
+  "ModuloFourMeanders.semiOddSeries_quartic_eq_zero": {
+    "line": 106,
+    "path": "ModuloFourMeanders/Corollaries/QuarticAndDensity.lean"
+  },
+  "ModuloFourMeanders.semiOddSeries_unique_root": {
+    "line": 140,
+    "path": "ModuloFourMeanders/Corollaries/QuarticAndDensity.lean"
+  },
+  "ModuloFourMeanders.semiQuarticPoly_eval_semiOddSeries": {
+    "line": 122,
+    "path": "ModuloFourMeanders/Corollaries/QuarticAndDensity.lean"
+  },
+  "ModuloFourMeanders.semiQuarticPoly_irreducible": {
+    "line": 667,
+    "path": "ModuloFourMeanders/Corollaries/FormulaAlgebra.lean"
+  },
+  "ModuloFourMeanders.semiQuarticPoly_irreducible_ratFunc": {
+    "line": 682,
+    "path": "ModuloFourMeanders/Corollaries/FormulaAlgebra.lean"
+  },
+  "ModuloFourMeanders.twoKernel": {
+    "line": 292,
+    "path": "ModuloFourMeanders/Corollaries/FormulaAlgebra.lean"
+  },
+  "ModuloFourMeanders.unorderedClosedMeanderCount": {
+    "line": 219,
+    "path": "ModuloFourMeanders/Mod4/UnorderedClosed.lean"
+  },
+  "ModuloFourMeanders.unorderedClosedMeanderCount_pow_two_mul_mod_four": {
+    "line": 912,
+    "path": "ModuloFourMeanders/Mod4/UnorderedClosed.lean"
+  },
+  "ModuloFourMeanders.vertexReflCount_even": {
+    "line": 94,
+    "path": "ModuloFourMeanders/Mod4/EvenClosed.lean"
+  },
+  "ModuloFourMeanders.vertexReflCount_two_mul_fixed_eq": {
+    "line": 214,
+    "path": "ModuloFourMeanders/Mod4/EvenClosed.lean"
+  },
+  "ModuloFourMeanders.whiteFaceCount": {
+    "line": 214,
+    "path": "ModuloFourMeanders/Core/Symmetry.lean"
+  },
+  "ModuloFourMeanders.xSimCount_eq_diskDiagram_card": {
+    "line": 937,
+    "path": "ModuloFourMeanders/Mod4/OddBridge.lean"
+  }
+}

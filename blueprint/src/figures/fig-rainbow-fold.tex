@@ -1,0 +1,68 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.88, >=Stealth,
+  site/.style={circle, fill=black, inner sep=1.4pt},
+  defect/.style={circle, draw=red!75!black, fill=white, thick, inner sep=1.8pt}]
+  % Left panel: cut at k = 2 after marked exterior arch {0,1} (m=3, x=5)
+  \begin{scope}[xshift=0cm]
+    \draw[gray!60, thin] (-0.3,0) -- (5.1,0);
+    \foreach \i/\x in {0/0, 1/0.8, 2/1.6, 3/2.4, 4/3.2, 5/4.0, 6/4.8} {
+      \node[site] (p\i) at (\x,0) {};
+    }
+    % Mark center m=3 and defect x=5
+    \node[defect] at (2.4,0) {};
+    \node[below=5pt, font=\scriptsize] at (2.4,0) {$m$};
+    \node[defect, draw=blue!70!black] at (4.0,0) {};
+    \node[above=5pt, font=\scriptsize, blue!70!black] at (4.0,0) {$x$};
+    % Lower odd rainbow rho_m
+    \draw[teal!70!black, thick] (0,0) .. controls (0,-1.45) and (4.8,-1.45) .. (4.8,0);
+    \draw[teal!70!black, thick] (0.8,0) .. controls (0.8,-1.0) and (4.0,-1.0) .. (4.0,0);
+    \draw[teal!70!black, thick] (1.6,0) .. controls (1.6,-0.55) and (3.2,-0.55) .. (3.2,0);
+    % Upper prefix P_L on {0,1} with marked exterior arch
+    \draw[red!75!black, very thick] (0,0) .. controls (0,0.65) and (0.8,0.65) .. (0.8,0);
+    \node[above, font=\scriptsize, red!75!black] at (0.4,0.52) {mark};
+    % Cut line at k=2
+    \draw[dashed, thick, black!70] (1.2,-1.45) -- (1.2,1.15);
+    \node[above, font=\scriptsize] at (1.2,1.15) {cut $k$};
+    % Upper suffix P_R on {2,3,4,5,6} with chords {2,3}, {4,6} and defect at 5
+    \draw[blue!75!black, thick] (1.6,0) .. controls (1.6,0.55) and (2.4,0.55) .. (2.4,0);
+    \draw[blue!75!black, thick] (3.2,0) .. controls (3.2,0.85) and (4.8,0.85) .. (4.8,0);
+    \node[font=\footnotesize] at (2.4,-1.85) {(a) Cut at $k = q+1$ ($P_L \mid P_R$)};
+  \end{scope}
+
+  % Arrow between panels
+  \draw[->, thick] (5.55,0) -- (6.55,0) node[midway, above, font=\scriptsize] {fold};
+
+  % Right panel: orientation-preserving folded circle T = {5,6}->{0,1}, C = {2,3,4}
+  \begin{scope}[xshift=7.0cm]
+    \draw[gray!60, thin] (-0.3,0) -- (4.7,0);
+    \foreach \i/\x in {0/0.2, 1/1.1, 2/2.2, 3/3.2, 4/4.2} {
+      \node[site] (q\i) at (\x,0) {};
+    }
+    % Transported lower chord {0,1} on T (image of {0,1} across outer rungs)
+    \draw[red!75!black, very thick] (0.2,0) .. controls (0.2,-0.6) and (1.1,-0.6) .. (1.1,0);
+    \node[below=10pt, font=\scriptsize, red!75!black] at (0.65,-0.25) {$T$ (transported)};
+    % Central rainbow on C = {2,3,4}
+    \draw[teal!70!black, thick] (2.2,0) .. controls (2.2,-0.75) and (4.2,-0.75) .. (4.2,0);
+    \node[defect] at (3.2,0) {};
+    \node[below=10pt, font=\scriptsize, teal!70!black] at (3.2,-0.35) {$C$ (center $m$)};
+    % Upper matching on T \cup C: defect at 0 (= old 5), chords {2,3} and {1,4} (= old {6,4})
+    \node[defect, draw=blue!70!black] at (0.2,0) {};
+    \draw[blue!75!black, thick] (2.2,0) .. controls (2.2,0.55) and (3.2,0.55) .. (3.2,0);
+    \draw[blue!75!black, thick] (1.1,0) .. controls (1.1,0.95) and (4.2,0.95) .. (4.2,0);
+    % Reflection axes reversing T and C in place
+    \draw[dotted, thick, orange!80!black] (0.65,-1.1) -- (0.65,1.18);
+    \draw[dotted, thick, orange!80!black] (3.2,-1.1) -- (3.2,1.18);
+    \node[above, font=\scriptsize, orange!80!black] at (1.92,1.12) {reflect $\phi(i) = t-1-i \bmod L$};
+    \node[font=\footnotesize] at (2.2,-1.85) {(b) Folded blocks $T \cup C$ and in-place reflection};
+  \end{scope}
+\end{tikzpicture}
+\caption{The Exterior-Arch Rainbow Fold (\cref{thm:rainbow-fold}) at $m=3$, $k=2$:
+(a)~cutting after the marked exterior arch $\{0,1\}$ separates the even prefix $P_L$
+from the odd suffix $P_R$; (b)~folding $P_L$ across the outer two rainbow rungs
+transports its chord onto $T=\{0,1\}$ (relabeling $\{5,6,2,3,4\}\mapsto\{0,1,2,3,4\}$
+in cyclic order) while leaving the central rainbow block $C=\{2,3,4\}$ intact, so
+the cyclic reflection $\phi$ reverses $T$ and $C$ in place with no fixed connected
+diagram for $m \ge 2$.}
+\label{fig:rainbow-fold}
+\end{figure}

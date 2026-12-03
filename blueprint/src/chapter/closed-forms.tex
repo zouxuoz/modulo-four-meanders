@@ -1,0 +1,102 @@
+\section{Closed and Semi-Meanders Modulo 4: Minimal Quartic and 2-Kernels}\label{sec:closed-forms}
+
+Work over $\F_2\fps{z}$ and define
+\[
+  U(z) = \sum_{a \ge 0} z^{2^a}, \qquad
+  T(z) = \frac{U(z)}{z} + 1 = \sum_{r \ge 1} z^{2^r - 1}, \qquad
+  D(z) = \sum_{j \ge 1} D(j) z^j, \qquad
+  a(z) = z + z^2.
+\]
+Direct coefficient inspection gives $U^2 + U = z$, $z T^2 + T + z = 0$, and
+$D^2 + D = T$ (since $D(2j) = D(j)$ and $D(2j-1) = P(j)$ for $j \ge 1$).
+
+\begin{proposition}[Generating-series closure for odd meanders]\label{prop:closed-forms}
+\lean{ModuloFourMeanders.closedMeanderCount_mod_four,ModuloFourMeanders.semiMeanderCount_mod_four,ModuloFourMeanders.semiOddSeries_eq_shift,ModuloFourMeanders.closedOddSeries_quad,ModuloFourMeanders.closedOddFormulaSeries_unique}\leanok
+\uses{thm:odd-shift,prop:even-closed-mod4,prop:odd-bridge,prop:even-semi-rec}
+With $B(z)$ and $K(z)$ as in \cref{thm:algebra-kernels}(1), we have
+$K = B + K^2 + T$, $B = z K + z + z^2$, and $K^2 + (1+z)K = T + z + z^2$, whose
+unique zero-constant solution is $K = D^2 + z D^4$. Consequently, all closed
+and semi-meander residues modulo~$4$ are given by \cref{thm:mod4-closed-forms}.
+\end{proposition}
+
+\begin{proof}
+\proves{thm:mod4-closed-forms}
+By \cref{prop:odd-bridge}(3), $K_m = B_m + (\frac{1}{2}\Closed(m+1) \bmod 2)$
+for all $m \ge 1$. At even $m = 2j$ the second term is $K_j$ (giving $K^2$); at
+odd~$m$, \cref{prop:even-closed-mod4} gives $P(m+1)$ (generating series $T$).
+Thus $K = B + K^2 + T$. Meanwhile \cref{thm:odd-shift} gives $B_m = K_{m-1}$
+for $m \ge 3$, while direct small-order counts give $B_1 = B_2 = 1$, $K_1 = 0$,
+yielding $B = z K + a$ and hence $K^2 + (1+z)K = T + a$.
+
+Since $1 + z$ is a unit in $\F_2\fps{z}$, this equation has a unique
+zero-constant solution. Setting $\widehat{K} = D^2 + z D^4$ and using
+$D^2 + D = T$ and $z T^2 = T + z$ yields
+\[
+  \widehat{K}^2 + (1+z)\widehat{K}
+  = (1+z) T^2 + (z T^2)^2
+  = T^2 + z T^2 + (T + z)^2
+  = T + z + z^2,
+\]
+so $K = D^2 + z D^4$. Expanding
+$D^2 + z D^4 = \sum_j D(j)(z^{4j} + z^{4j+1}) + \sum_j P(j+1) z^{4j+2}$
+establishes \cref{thm:mod4-closed-forms}(1) and all odd orders of
+\cref{thm:mod4-closed-forms}(2). For even semi-meanders, the initial values
+$\Semi(1..6) \bmod 4 = (1, 1, 2, 0, 2, 0)$ hold directly. For $h \ge 1$, the
+four residues at $4h + i$ ($i = 0, 1, 2, 3$) unify to half-bits
+$D(h-1), D(h-1)+P(h), D(h-1), D(h)$. In \cref{prop:even-semi-rec} at
+$b = 4h + i$, the multiplier $\lfloor b/2 \rfloor + 1$ has parity $1, 1, 0, 0$,
+so strong induction produces $P(h), P(h), D(h), D(h)$ at $2b = 8h, 8h+2, 8h+4, 8h+6$,
+completing \cref{thm:mod4-closed-forms}(2).
+\end{proof}
+
+\begin{proposition}[Minimal quartic and unique root]\label{prop:quartic}
+\lean{ModuloFourMeanders.semiOddSeries_quartic_eq_zero,ModuloFourMeanders.closedOddSeries_quartic_eq_zero,ModuloFourMeanders.semiQuarticPoly_eval_semiOddSeries,ModuloFourMeanders.closedQuarticPoly_eval_closedOddSeries,ModuloFourMeanders.semiOddSeries_unique_root,ModuloFourMeanders.semiQuarticPoly_irreducible,ModuloFourMeanders.semiQuarticPoly_irreducible_ratFunc,ModuloFourMeanders.closedQuarticPoly_irreducible,ModuloFourMeanders.closedQuarticPoly_irreducible_ratFunc}\leanok
+\uses{prop:closed-forms}
+Over $\F_2[z]$ and $\F_2(z)$, the monic quartic $Q_B(Y)$ of
+\cref{thm:algebra-kernels}(1) is irreducible and annihilates $B$, with exact
+roots $\{B, B + z + z^2\}$ in $\F_2\fps{z}$ (uniquely selecting $B$ by
+$[z]B = 1$). Likewise $K$ has irreducible primitive minimal polynomial
+$Q_K(Y) = z Y^4 + (1 + z + z^3) Y^2 + (1 + z) Y + z^2 + z^3 + z^5$.
+\end{proposition}
+
+\begin{proof}
+Putting $F(Y) = Y^2 + a Y + z^2 a$ ($a = z + z^2$), expanding
+$F^2 + z F + z^4$ gives $Q_B(Y)$. Since $B^2 + a B = z^2(T + a)$, we have
+$F(B) = z^2 T$, and $z T^2 + T + z = 0$ yields $Q_B(B) = 0$. Any root
+$Y \in \F_2\fps{z}$ satisfies $Y(0) = 0$, so $W = F(Y)/z^2 \in \F_2\fps{z}$
+solves $z W^2 + W + z = 0$, whose unique regular root is $W = T$ (the
+difference $w$ of two roots solves $w(1 + zw) = 0$). Over $W = T$, two roots of
+$Y^2 + a Y = z^2(T + a)$ differ by $0$ or $a$, giving $\{B, B + a\}$ with
+linear coefficients $1$ and $0$.
+
+For irreducibility, over $\F_2(z)$ no $v^2 + v$ has a simple pole at $\infty$,
+so $[\F_2(U):\F_2(z)] = 2$; inside $\F_2(U)$, $T = U/(U+1)$ has a simple pole
+at $U = 1$, so $[\F_2(U, D):\F_2(U)] = 2$. Conversely
+$T = F(B)/z^2$, $U = z(1+T)$, and $D = (B + z + z^2 T)/a$ lie in $\F_2(z, B)$,
+giving $[\F_2(z, B):\F_2(z)] = 4$. Thus $Q_B$ is minimal for $B$, and
+$B = z K + a$ gives the primitive minimal polynomial $Q_K$ of $K$. (In Lean~4,
+irreducibility of $Q_B$ over $\F_2[z]$ is verified directly by specializing
+$z \mapsto \omega \in \F_4$ and applying Gauss's lemma.)
+\end{proof}
+
+\begin{proposition}[Closed and semi-meander $2$-kernels and support bound]\label{prop:kernels-density}
+\lean{ModuloFourMeanders.twoKernel,ModuloFourMeanders.closedMod4_twoKernel_card,ModuloFourMeanders.semiMod4_twoKernel_card,ModuloFourMeanders.closedMod4_support_card_le,ModuloFourMeanders.semiMod4_support_card_le,ModuloFourMeanders.closedMod4_density_zero,ModuloFourMeanders.semiMod4_density_zero}\leanok
+\uses{prop:closed-forms}
+Zero-padded at index~$0$, the $2$-kernels of $\Closed \bmod 4$ and
+$\Semi \bmod 4$ have exact cardinalities $9$ and $14$, and both support counts
+satisfy the $16(\lfloor \log_2 X \rfloor + 2)^2$ upper bound and density-zero
+limit of \cref{thm:algebra-kernels}(3).
+\end{proposition}
+
+\begin{proof}
+Iterating the $2$-decimations $f \mapsto (f(2n), f(2n+1))$ on the closed forms
+of \cref{thm:mod4-closed-forms} closes at $9$ and $14$ states, pairwise
+separated on length-$16$ prefixes (yielding $2$-automaticity by Eilenberg's
+$k$-kernel theorem \cite[Theorem~6.6.2]{AlloucheShallit2003} or Christol's
+theorem \cite{Christol1979}). For density, \cref{thm:mod4-closed-forms} shows
+that any $n \in \{1, \dots, X\}$ with $4 \nmid \Closed(n)$ or $4 \nmid \Semi(n)$
+satisfies $D(\lfloor n/8 \rfloor) = 1$ or $D(\lfloor n/8 \rfloor + 1) = 1$.
+Writing $2^a(2^r - 1) \le X$ restricts $a, r \in \{0, \dots, \lfloor \log_2 X \rfloor + 1\}$,
+giving at most $16(\lfloor \log_2 X \rfloor + 2)^2$ indices across the $2$
+offsets and $8$ classes modulo~$8$, and $(\log_2 X + 2)^2/X \to 0$.
+\end{proof}
